@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PISApp/LIM44">
+<title>PISApp/LIM44</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2DBFAD;--td:#21A090;--tdim:rgba(45,191,173,.10);--tglow:rgba(45,191,173,.22);
+  --navy:#1B2A4A;--nm:#243659;
+  --bg:#EEF2F7;--sf:#FFF;--sf2:#F6F9FC;--bd:#DDE5EF;--bd2:#C8D5E5;
+  --tx:#1B2A4A;--tx2:#4A6080;--tx3:#8FA3B8;
+  --gr:#10B981;--grd:#059669;--ye:#F59E0B;--yed:#D97706;
+  --re:#EF4444;--red:#DC2626;--pu:#8B5CF6;--or:#F97316;
+  --sh0:0 1px 3px rgba(27,42,74,.07);--sh:0 4px 16px rgba(27,42,74,.09);
+  --shl:0 12px 40px rgba(27,42,74,.13);
+  --f:'Outfit',sans-serif;--m:'JetBrains Mono',monospace;
+  --r:10px;--rs:7px;--rl:16px;--sw:256px;--th:56px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;-webkit-text-size-adjust:100%;}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+button,input,select,textarea{font-family:var(--f);}
+input[type=date],input[type=time]{-webkit-appearance:textfield;appearance:textfield;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px;}
+
+/* ── LOGIN ── */
+#loginScreen{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;padding:16px;}
+.lb{background:var(--sf);border-radius:20px;padding:36px;width:100%;max-width:380px;box-shadow:var(--shl);}
+.lb-logo{text-align:center;margin-bottom:24px;}
+.lb-icon{width:56px;height:56px;background:var(--teal);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+.lb-nm{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:1.5px;}
+.lb-sb{font-family:var(--m);font-size:9px;color:var(--tx3);letter-spacing:3px;margin-top:2px;}
+.lb-portal{display:block;text-align:center;margin-top:14px;padding:9px;background:var(--tdim);color:var(--td);border:1.5px solid rgba(45,191,173,.3);border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .18s;}
+.lb-portal:hover{background:var(--teal);color:#fff;}
+.lfl{display:block;font-family:var(--m);font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:4px;}
+.lfi,.lfs{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:var(--rs);background:var(--sf2);font-size:14px;color:var(--tx);outline:none;transition:all .18s;margin-bottom:11px;}
+.lfi:focus,.lfs:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px var(--tglow);}
+.lbtn{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;transition:all .18s;touch-action:manipulation;}
+.lbtn:hover{background:var(--td);}
+.lerr{color:var(--red);font-size:12px;margin-top:8px;text-align:center;display:none;}
+.lver{font-family:var(--m);font-size:10px;color:rgba(255,255,255,.2);margin-top:16px;letter-spacing:1px;}
+
+/* ── SHELL ── */
+#shell{display:none;}#shell.on{display:flex;}
+
+/* ── SIDEBAR ── */
+.sb{width:var(--sw);min-height:100vh;background:var(--navy);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:200;transition:transform .28s cubic-bezier(.4,0,.2,1);}
+.sb-logo{padding:16px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;}
+.sb-ic{width:34px;height:34px;background:var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-n{font-size:15px;font-weight:900;color:#fff;letter-spacing:1px;line-height:1.1;}
+.sb-s{font-family:var(--m);font-size:8px;color:var(--teal);letter-spacing:2px;margin-top:1px;}
+.sb-user{margin:8px 10px;background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;}
+.sb-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#1B7A6E);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-un{font-size:12.5px;font-weight:600;color:#fff;}
+.sb-ur{font-size:9.5px;color:rgba(255,255,255,.38);font-family:var(--m);}
+.sb-nav{flex:1;padding:4px 0;overflow-y:auto;}
+.nav-sec{padding:10px 14px 3px;font-family:var(--m);font-size:8.5px;letter-spacing:2.5px;color:rgba(255,255,255,.25);text-transform:uppercase;}
+.nav-i{display:flex;align-items:center;gap:8px;padding:8px 14px;cursor:pointer;color:rgba(255,255,255,.55);font-size:13px;font-weight:500;border-left:3px solid transparent;transition:all .14s;user-select:none;touch-action:manipulation;}
+.nav-i:hover{color:#fff;background:rgba(255,255,255,.04);}
+.nav-i.on{color:var(--teal);border-left-color:var(--teal);background:rgba(45,191,173,.08);}
+.nav-ic{font-size:14px;width:16px;text-align:center;flex-shrink:0;}
+.sb-ft{padding:10px;border-top:1px solid rgba(255,255,255,.07);}
+.lout{width:100%;padding:8px;background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.18);border-radius:var(--rs);font-size:12px;font-weight:600;cursor:pointer;transition:all .14s;}
+.lout:hover{background:rgba(239,68,68,.2);}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{height:var(--th);background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:100;gap:10px;}
+.tb-l{display:flex;align-items:center;gap:10px;}
+.menu-b{display:none;background:transparent;border:none;color:var(--navy);font-size:20px;padding:4px;cursor:pointer;}
+.pg-ttl{font-size:15px;font-weight:700;color:var(--navy);}
+.tb-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.sync-w{display:flex;align-items:center;gap:5px;font-family:var(--m);font-size:10px;color:var(--tx3);}
+.sync-d{width:7px;height:7px;border-radius:50%;background:var(--bd2);}
+.sync-d.ok{background:var(--gr);animation:pulse 2s infinite;}
+.sync-d.err{background:var(--re);}
+.sync-d.busy{background:var(--ye);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+.content{padding:20px;flex:1;}
+.sec{display:none;}.sec.on{display:block;}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.mb{margin-bottom:14px;}
+.mt{margin-top:14px;}
+.mt8{margin-top:8px;}
+
+/* ── PILLS ── */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-family:var(--m);font-size:10.5px;font-weight:500;white-space:nowrap;}
+.p-t{background:var(--tdim);color:var(--td);}
+.p-g{background:rgba(16,185,129,.11);color:var(--grd);}
+.p-y{background:rgba(245,158,11,.11);color:var(--yed);}
+.p-r{background:rgba(239,68,68,.11);color:var(--red);}
+.p-n{background:rgba(27,42,74,.08);color:var(--navy);}
+.p-p{background:rgba(139,92,246,.11);color:var(--pu);}
+.p-o{background:rgba(249,115,22,.11);color:var(--or);}
+
+/* ── CARDS ── */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;box-shadow:var(--sh0);}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap;}
+.ct{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px;}
+.cti{width:24px;height:24px;border-radius:7px;background:var(--tdim);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+
+/* ── STAT CARDS ── */
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh0);position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0;}
+.sc-t::after{background:var(--teal);}
+.sc-n::after{background:var(--navy);}
+.sc-g::after{background:var(--gr);}
+.sc-y::after{background:var(--ye);}
+.sc-r::after{background:var(--re);}
+.sl{font-family:var(--m);font-size:9.5px;letter-spacing:1.5px;color:var(--tx3);text-transform:uppercase;margin-bottom:5px;}
+.sv{font-size:26px;font-weight:800;color:var(--navy);line-height:1;}
+.ss{font-size:11px;color:var(--tx3);margin-top:3px;}
+
+/* ── FORM ── */
+.fg{margin-bottom:11px;}
+.fl{display:block;font-family:var(--m);font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:4px;letter-spacing:.3px;}
+.fi,.fs,.ft{width:100%;background:var(--sf2);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-size:13.5px;padding:8px 11px;outline:none;transition:all .18s;}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px var(--tglow);}
+.ft{resize:vertical;min-height:70px;}
+.fr{display:grid;gap:11px;}.fr.c2{grid-template-columns:1fr 1fr;}.fr.c3{grid-template-columns:1fr 1fr 1fr;}.fr.c4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.dvd{height:1px;background:var(--bd);margin:12px 0;}
+
+/* ── CHIPS ── */
+.cg{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:8px;border:1.5px solid var(--bd);background:var(--sf2);cursor:pointer;font-size:12.5px;font-weight:500;color:var(--tx2);transition:all .13s;user-select:none;touch-action:manipulation;}
+.chip:hover{border-color:var(--teal);color:var(--td);}
+.chip.sel{border-color:var(--teal);background:var(--tdim);color:var(--td);font-weight:600;}
+.chip.selm{border-color:var(--navy);background:rgba(27,42,74,.07);color:var(--navy);font-weight:600;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 15px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;border:none;outline:none;white-space:nowrap;touch-action:manipulation;}
+.bt{background:var(--teal);color:#fff;}.bt:hover{background:var(--td);transform:translateY(-1px);box-shadow:0 4px 12px var(--tglow);}
+.bn{background:var(--navy);color:#fff;}.bn:hover{background:var(--nm);}
+.bo{background:transparent;border:1.5px solid var(--bd);color:var(--tx2);}.bo:hover{border-color:var(--teal);color:var(--td);}
+.bk{background:var(--gr);color:#fff;}.bk:hover{background:var(--grd);}
+.br{background:var(--red);color:#fff;}
+.by{background:var(--ye);color:#fff;}
+.bp{background:rgba(139,92,246,.1);color:var(--pu);border:1.5px solid rgba(139,92,246,.2);}
+.btn-sm{padding:5px 11px;font-size:12px;}
+.btn-xs{padding:3px 9px;font-size:11px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;}
+.fe{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+.fb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.fc{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:500px;}
+th{text-align:left;font-family:var(--m);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx3);padding:8px 11px;border-bottom:1.5px solid var(--bd);white-space:nowrap;}
+td{padding:9px 11px;font-size:13px;border-bottom:1px solid var(--bd);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--sf2);}
+.tr-e td{text-align:center;color:var(--tx3);padding:28px;font-size:13px;}
+tr.hidden-row{display:none;}
+
+/* ── SEARCH ── */
+.search-bar{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap;align-items:center;}
+.search-inp{flex:1;min-width:180px;padding:7px 11px;border:1.5px solid var(--bd);border-radius:var(--rs);background:var(--sf);font-size:13px;outline:none;transition:all .18s;}
+.search-inp:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--tglow);}
+.filter-sel{padding:7px 11px;border:1.5px solid var(--bd);border-radius:var(--rs);background:var(--sf);font-size:12px;color:var(--tx2);outline:none;cursor:pointer;}
+
+/* ── STATUS ── */
+.sts{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-family:var(--m);font-size:10px;font-weight:500;}
+.sts::before{content:'●';font-size:8px;}
+.sw{background:rgba(245,158,11,.11);color:var(--yed);}
+.ss2{background:var(--tdim);color:var(--td);}
+.sr{background:rgba(139,92,246,.11);color:var(--pu);}
+.sd{background:rgba(16,185,129,.11);color:var(--grd);}
+.sc2{background:rgba(239,68,68,.11);color:var(--red);}
+
+/* ── MODAL ── */
+.ovl{display:none;position:fixed;inset:0;background:rgba(27,42,74,.5);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:12px;overflow-y:auto;}
+.ovl.on{display:flex;}
+.modal{background:var(--sf);border-radius:var(--rl);padding:24px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;box-shadow:var(--shl);margin:auto;}
+.mttl{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:16px;padding-bottom:12px;border-bottom:1.5px solid var(--bd);display:flex;align-items:center;gap:9px;}
+
+/* ── ALERTS ── */
+.al{padding:9px 12px;border-radius:var(--rs);font-size:13px;display:flex;align-items:flex-start;gap:7px;margin-bottom:12px;line-height:1.5;}
+.a-i{background:var(--tdim);border:1px solid rgba(45,191,173,.22);color:var(--td);}
+.a-w{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);color:#92400E;}
+.a-d{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.18);color:#991B1B;}
+.a-ok{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.18);color:#065F46;}
+.a-n{background:rgba(27,42,74,.05);border:1px solid rgba(27,42,74,.11);color:var(--navy);}
+
+/* ── WORKLIST ── */
+.wl-i{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);padding:12px 15px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;box-shadow:var(--sh0);transition:border-color .18s;flex-wrap:wrap;}
+.wl-i:hover{border-color:var(--teal);}
+.wl-i.run{border-left:3px solid var(--pu);}
+.wl-i.cal{border-left:3px solid var(--ye);}
+.wl-i.done{opacity:.65;}
+.wl-i.cancelled{opacity:.5;border-left:3px solid var(--re);}
+.wl-h{font-family:var(--m);font-size:16px;font-weight:500;color:var(--navy);min-width:48px;text-align:center;flex-shrink:0;padding-top:2px;}
+.wl-sp{width:1px;height:28px;background:var(--bd);flex-shrink:0;margin-top:4px;}
+.wl-inf{flex:1;min-width:140px;}
+.wl-cd{font-family:var(--m);font-size:10px;color:var(--td);letter-spacing:.5px;}
+.wl-nm{font-size:13.5px;font-weight:600;color:var(--navy);}
+.wl-mt{font-size:11px;color:var(--tx3);margin-top:2px;}
+.wl-pacs{font-family:var(--m);font-size:10px;background:rgba(139,92,246,.1);color:var(--pu);padding:1px 7px;border-radius:4px;display:inline-block;margin-top:3px;}
+.wl-ac{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+
+/* ── WL FILTER ── */
+.wl-filter{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
+.wlf-btn{padding:4px 11px;border-radius:20px;border:1.5px solid var(--bd);background:var(--sf);font-size:12px;font-weight:500;cursor:pointer;transition:all .13s;color:var(--tx2);touch-action:manipulation;}
+.wlf-btn.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+.wlf-btn:hover:not(.on){border-color:var(--teal);color:var(--td);}
+
+/* ── QUESTIONNAIRE ── */
+.qblk{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:9px;}
+.qh{padding:7px 13px;background:var(--navy);font-family:var(--m);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.6);text-transform:uppercase;}
+.qi{display:flex;align-items:flex-start;padding:8px 13px;border-bottom:1px solid var(--bd);gap:11px;}
+.qi:last-child{border-bottom:none;}
+.qtx{flex:1;font-size:12.5px;color:var(--tx);line-height:1.4;}
+.qbs{display:flex;gap:5px;flex-shrink:0;}
+.qb{padding:3px 11px;border-radius:6px;font-size:11.5px;font-family:var(--m);cursor:pointer;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx2);transition:all .12s;touch-action:manipulation;}
+.qb.sim{border-color:var(--gr);color:var(--grd);background:rgba(16,185,129,.06);}
+.qb.nao{border-color:var(--re);color:var(--red);background:rgba(239,68,68,.06);}
+.sc-row{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;}
+.sb2{width:24px;height:24px;border-radius:5px;border:1px solid var(--bd);background:var(--sf);color:var(--tx3);font-size:9.5px;font-family:var(--m);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .11s;touch-action:manipulation;}
+.sb2:hover{border-color:var(--teal);color:var(--td);}
+.sb2.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+/* ── SIGBOX ── */
+.sigbox{border:2px dashed var(--bd2);border-radius:var(--r);min-height:68px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;font-size:13px;color:var(--tx3);gap:8px;background:var(--sf2);touch-action:manipulation;}
+.sigbox:hover{border-color:var(--teal);color:var(--td);}
+.sigbox.signed{border-style:solid;border-color:var(--gr);background:rgba(16,185,129,.04);}
+
+/* ── CODEBOX ── */
+.codebox{background:var(--navy);border-radius:var(--r);padding:16px;text-align:center;margin:12px 0;}
+.codeval{font-family:var(--m);font-size:20px;color:var(--teal);letter-spacing:3px;font-weight:500;}
+.codelbl{font-family:var(--m);font-size:8.5px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-top:4px;text-transform:uppercase;}
+
+/* ── PROGRESS ── */
+.pb{height:5px;background:var(--bd);border-radius:3px;margin:7px 0;}
+.pbr{height:5px;border-radius:3px;transition:width .5s;}
+
+/* ── FILE DROP ── */
+.fdrop{border:2px dashed var(--bd2);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:all .18s;background:var(--sf2);}
+.fdrop:hover{border-color:var(--teal);background:var(--tdim);}
+.fdrop.has{border-color:var(--gr);background:rgba(16,185,129,.04);border-style:solid;}
+.fdrop input{display:none;}
+
+/* ── EXPORT BTN ── */
+.exp{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(16,185,129,.1);color:var(--grd);border:1px solid rgba(16,185,129,.2);cursor:pointer;transition:all .14s;}
+.exp:hover{background:rgba(16,185,129,.18);}
+
+/* ── PROJ ACCORDION ── */
+.proj-card{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh0);margin-bottom:10px;}
+.proj-hdr{padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none;touch-action:manipulation;}
+.proj-hdr:hover{background:var(--sf2);}
+.proj-chev{transition:transform .2s;font-size:11px;color:var(--tx3);}
+.proj-body{display:none;padding:0 16px 16px;border-top:1px solid var(--bd);}
+.proj-body.open{display:block;}
+
+/* ── CALENDAR ── */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.cal-title{font-size:16px;font-weight:700;color:var(--navy);}
+.cal-view-btns{display:flex;gap:5px;}
+.cal-vbtn{padding:5px 12px;border-radius:7px;border:1.5px solid var(--bd);background:var(--sf);font-size:12px;font-weight:600;cursor:pointer;color:var(--tx2);transition:all .14s;touch-action:manipulation;}
+.cal-vbtn.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+.cal-month-grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.cal-dow{background:var(--navy);color:rgba(255,255,255,.7);text-align:center;font-family:var(--m);font-size:9.5px;letter-spacing:1px;padding:7px 3px;}
+.cal-cell{background:var(--sf);min-height:80px;padding:5px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell.other{background:var(--sf2);}
+.cal-cell.today{background:rgba(45,191,173,.04);}
+.cal-day-n{font-family:var(--m);font-size:12px;color:var(--tx3);margin-bottom:3px;}
+.cal-cell.today .cal-day-n{background:var(--teal);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cal-ev{font-size:10px;padding:2px 5px;border-radius:3px;margin-bottom:2px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:2px solid;}
+.cal-ev.pisa{background:rgba(45,191,173,.12);border-color:var(--teal);color:var(--td);}
+.cal-ev.inrad{background:rgba(139,92,246,.1);border-color:var(--pu);color:var(--pu);}
+.cal-ev.gcal{background:rgba(245,158,11,.1);border-color:var(--ye);color:var(--yed);}
+
+/* ── EQUIP CARD ── */
+.eq-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh0);}
+
+
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:var(--r);z-index:9999;display:flex;align-items:center;gap:9px;font-size:13px;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;max-width:320px;box-shadow:var(--shl);border-left:4px solid var(--teal);}
+.toast.on{opacity:1;transform:translateY(0);}
+
+/* ── MOB ── */
+.mob-ovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199;}
+.mob-ovl.on{display:block;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  :root{--sw:0px;}
+  .sb{transform:translateX(-256px);width:256px;}
+  .sb.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .menu-b{display:block;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+  .content{padding:14px;}
+  .topbar{padding:0 14px;}
+}
+@media(max-width:640px){
+  .g4,.g3,.g2{grid-template-columns:1fr;}
+  .fr.c2,.fr.c3,.fr.c4{grid-template-columns:1fr;}
+  .wl-i{flex-direction:column;}
+  .modal{padding:16px;}
+  .cal-cell{min-height:52px;}
+  .cal-ev{font-size:9px;}
+}
+</style>
+  <script src="config.js"></script>
+</head>
+<body>
+
+<div class="toast" id="toast"><span id="tIc">✓</span><span id="tMsg"></span></div>
+<div class="mob-ovl" id="mobOvl" onclick="sbClose()"></div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="loginScreen">
+  <div class="lb">
+    <div class="lb-logo">
+      <div class="lb-icon"><svg viewBox="0 0 40 40" width="30" height="30" fill="none"><circle cx="20" cy="20" r="17" stroke="white" stroke-width="2"/><circle cx="20" cy="14" r="6" fill="white" opacity=".9"/><path d="M7 33 Q9 24 20 24 Q31 24 33 33" fill="white" opacity=".9"/></svg></div>
+      <div class="lb-nm">PISApp/LIM44</div>
+      <div class="lb-sb">LABIM · PISA · USP</div>
+    </div>
+    <label class="lfl">Usuário</label>
+    <input class="lfi" id="lUser" placeholder="seu.usuario" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    <label class="lfl">Senha</label>
+    <input class="lfi" id="lPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <label class="lfl">Perfil</label>
+    <select class="lfs" id="lRole">
+      <option value="">Selecione o perfil</option>
+      <option value="admin">Administrador</option>
+      <option value="biomedico">Biomédico</option>
+      <option value="agendamento">Agendamento</option>
+      <option value="gestor">Gestor</option>
+      <option value="pesquisador">Pesquisador</option>
+    </select>
+    <button class="lbtn" onclick="doLogin()">Entrar no Sistema</button>
+    <div class="lerr" id="lErr">Usuário, senha ou perfil incorretos.</div>
+    <a class="lb-portal" href="javascript:void(0)" onclick="abrirPortal()">🔗 Portal do Pesquisador (acesso público)</a>
+  </div>
+  <div class="lver">PISApp/LIM44 v3.0 · LABIM/PISA · USP</div>
+</div>
+
+<!-- ═══ MODAIS ═══ -->
+
+<!-- Iniciar Exame -->
+<div class="ovl" id="ovlStart">
+  <div class="modal" style="max-width:520px;">
+    <div class="mttl">🚀 Iniciar Exame</div>
+    <div class="al a-i mb">Selecione qual exame iniciar. Para múltiplas modalidades, escolha uma de cada vez.</div>
+    <div id="startList"></div>
+    <div id="startCode-box" style="display:none;">
+      <div class="codebox"><div class="codelbl">Código do Exame</div><div class="codeval" id="startCode">—</div><div class="codelbl" style="margin-top:4px;" id="startSub"></div></div>
+      <div class="al a-w">⚠️ Código intransferível. Confirme apenas quando o sujeito estiver pronto.</div>
+    </div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlStart')">Cancelar</button><button class="btn bt" id="btnConfStart" onclick="confirmStart()" disabled>✓ Confirmar Início</button></div>
+  </div>
+</div>
+
+<!-- Cancelar Exame -->
+<div class="ovl" id="ovlCancel">
+  <div class="modal" style="max-width:460px;">
+    <div class="mttl">❌ Cancelar Exame</div>
+    <div class="fg"><label class="fl">Motivo *</label>
+      <select class="fs" id="cancelMotivo">
+        <option value="">Selecione o motivo</option>
+        <option>Contraindicação — metal</option>
+        <option>Contraindicação — marcapasso</option>
+        <option>Contraindicação — claustrofobia severa</option>
+        <option>Contraindicação — gravidez</option>
+        <option>Contraindicação — outro</option>
+        <option>Paciente faltou</option>
+        <option>Paciente desistiu</option>
+        <option>Equipamento em manutenção</option>
+        <option>Equipamento com falha</option>
+        <option>Cancelamento pelo pesquisador</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Descrição adicional</label><textarea class="ft" id="cancelDesc" style="min-height:56px;" placeholder="Detalhes..."></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlCancel')">Voltar</button><button class="btn br" onclick="confirmCancel()">❌ Confirmar Cancelamento</button></div>
+  </div>
+</div>
+
+<!-- Q. Segurança (PRÉ) -->
+<div class="ovl" id="ovlQSeg">
+  <div class="modal" style="max-width:780px;">
+    <div class="mttl">🛡️ Questionário de Segurança PRÉ-EXAME</div>
+    <div id="qSegHdr" style="background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:12px;"></div>
+    <div class="al a-w">⚠️ Respostas SIM requerem avaliação individual antes de prosseguir.</div>
+    <div style="max-height:340px;overflow-y:auto;padding-right:3px;" id="qSegBody"></div>
+    <div class="dvd"></div>
+    <div id="qAnexoSec" style="display:none;">
+      <div class="al a-i">📎 Exame importado da agenda — anexe o questionário impresso preenchido.</div>
+      <div class="fdrop" id="qfdrop" onclick="document.getElementById('qfinput').click()">
+        <input type="file" id="qfinput" accept=".pdf,.jpg,.jpeg,.png" onchange="onQFile(this)">
+        <div style="font-size:22px;margin-bottom:5px;">📄</div>
+        <div style="font-weight:600;color:var(--tx2);font-size:13px;">Anexar questionário impresso</div>
+      </div>
+      <div id="qfnm" style="display:none;" class="al a-ok mt8"></div>
+    </div>
+    <div class="fr c2 mt">
+      <div class="fg"><label class="fl">Nome do Biomédico *</label><input class="fi" id="sigNm" placeholder="Nome completo"></div>
+      <div class="fg"><label class="fl">CRBM *</label><input class="fi" id="sigCR" placeholder="CRBM-1 XXXXX"></div>
+    </div>
+    <div class="sigbox" id="sigBox" onclick="doSign()"><span style="font-size:20px">✍️</span><span>Clique para assinar digitalmente</span></div>
+    <div id="sigConf" style="display:none;" class="al a-ok mt8"></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlQSeg')">Fechar</button><button class="btn bk" id="btnSign" onclick="saveQSeg()" disabled>✓ Registrar Assinatura</button></div>
+  </div>
+</div>
+
+<!-- Q. Pós-Exame -->
+<div class="ovl" id="ovlQPos">
+  <div class="modal" style="max-width:800px;">
+    <div class="mttl">📊 Avaliação PÓS-EXAME — PISA v1.3</div>
+    <div class="al a-i">Escala: 0 = Nada/Nenhum · 10 = Muito/Intolerável</div>
+    <div id="posInf" style="background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:13px;"></div>
+    <div style="max-height:380px;overflow-y:auto;padding-right:3px;">
+      <div class="qblk"><div class="qh">Grau de Desconforto</div><div id="posDesc"></div></div>
+      <div class="qblk mt"><div class="qh">Grau de Sensação</div><div id="posSens"></div></div>
+      <div class="qblk mt"><div class="qh">Você voltaria?</div>
+        <div class="qi"><div class="qtx">20. Você voltaria a realizar este tipo de exame?</div>
+          <div class="qbs"><button class="qb" onclick="qTog(this,'sim')">Sim</button><button class="qb" onclick="qTog(this,'nao')">Não</button></div>
+        </div>
+      </div>
+      <div class="card mt">
+        <div class="ct mb"><div class="cti">📋</div>Detalhes</div>
+        <div class="fr c3">
+          <div class="fg"><label class="fl">Tempo no equip.</label><input class="fi" id="posTeq" placeholder="00h 45min"></div>
+          <div class="fg"><label class="fl">Posicionamento</label>
+            <div class="cg" id="cgPos"><div class="chip" onclick="schip('cgPos',this)">Head-First</div><div class="chip" onclick="schip('cgPos',this)">Feet-First</div></div>
+          </div>
+          <div class="fg"><label class="fl">Parte examinada</label>
+            <div class="cg" id="cgPt"><div class="chip" onclick="mchip('cgPt',this)">Cabeça/Pescoço</div><div class="chip" onclick="mchip('cgPt',this)">Tórax</div><div class="chip" onclick="mchip('cgPt',this)">Abdome</div><div class="chip" onclick="mchip('cgPt',this)">Extremidades</div></div>
+          </div>
+        </div>
+        <!-- Campos de horários de seguimento/desconforto removidos conforme fluxo operacional atualizado. -->
+        <div class="fg mt"><label class="fl">Observações</label><textarea class="ft" id="posObs"></textarea></div>
+      </div>
+    </div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlQPos')">Cancelar</button><button class="btn bk" onclick="saveQPos()">✓ Salvar Avaliação</button></div>
+  </div>
+</div>
+
+<!-- Agendar -->
+<div class="ovl" id="ovlAgd">
+  <div class="modal" style="max-width:680px;">
+    <div class="mttl">📅 Agendar Exame(s)</div>
+    <div id="agdInfo" style="background:var(--sf2);border:1.5px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;"></div>
+    <div class="al a-i">💡 Adicione um slot por modalidade. Cada uma pode ter data e horário diferentes.</div>
+    <div id="agdSlots"></div>
+    <button class="btn bo btn-sm mt" onclick="addAgdSlot()">+ Adicionar Modalidade/Data</button>
+    <div class="fg mt"><label class="fl">Observações</label><textarea class="ft" id="agdObs" style="min-height:50px;"></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlAgd')">Cancelar</button><button class="btn bt" onclick="confirmAgd()">📅 Confirmar Agendamento(s)</button></div>
+  </div>
+</div>
+
+<!-- Vincular Evento da Agenda -->
+<div class="ovl" id="ovlVinc">
+  <div class="modal" style="max-width:500px;">
+    <div class="mttl">🔗 Vincular Evento ao Sistema</div>
+    <div id="vincInfo" style="background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;"></div>
+    <div class="al a-i">Preencha os dados para criar este exame no sistema.</div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Sujeito / Paciente</label><input class="fi" id="vincSuj" placeholder="Nome ou código"></div>
+      <div class="fg"><label class="fl">PACS</label><input class="fi" id="vincPACS" placeholder="Número PACS (se houver)"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Modalidade</label>
+        <select class="fs" id="vincMod"><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>Ultrassom (US)</option><option>Virtangio</option><option>Medicina Nuclear</option></select>
+      </div>
+      <div class="fg"><label class="fl">Equipamento</label><select class="fs" id="vincEquip"><option value="">Selecione</option></select></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Pesquisador</label><input class="fi" id="vincPesq" placeholder="Nome do pesquisador"></div>
+      <div class="fg"><label class="fl">Projeto</label><select class="fs" id="vincProj"><option value="">Selecione</option></select></div>
+    </div>
+    <div class="fg mb"><label class="fl">Instituto</label>
+      <div class="cg" id="cgVincInst"><div class="chip sel" onclick="schip('cgVincInst',this)">PISA/LIM44</div><div class="chip" onclick="schip('cgVincInst',this)">INRAD</div></div>
+    </div>
+    <div class="fe"><button class="btn bo" onclick="ovlClose('ovlVinc')">Cancelar</button><button class="btn bt" onclick="confirmVinc()">🔗 Vincular e Criar Exame</button></div>
+  </div>
+</div>
+
+<!-- Projeto (novo/editar) -->
+<div class="ovl" id="ovlProj">
+  <div class="modal">
+    <div class="mttl" id="projMttl">📁 Novo Projeto</div>
+    <input type="hidden" id="projEditId">
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Nome *</label><input class="fi" id="pjNm" placeholder="Nome do projeto"></div>
+      <div class="fg"><label class="fl">Código</label><input class="fi" id="pjCd" placeholder="FAPESP-2024-XXXXX"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">PI *</label><input class="fi" id="pjPI" placeholder="Nome do PI"></div>
+      <div class="fg"><label class="fl">E-mail PI</label><input class="fi" id="pjPIe" type="email" placeholder="pi@usp.br"></div>
+    </div>
+    <div class="fr c3 mb">
+      <div class="fg"><label class="fl">Instituto</label><select class="fs" id="pjInst"><option value="PISA">PISA/LIM44</option><option value="INRAD">INRAD</option><option value="Ambos">Ambos</option></select></div>
+      <div class="fg"><label class="fl">Financiamento</label><select class="fs" id="pjFin"><option>FAPESP</option><option>CNPq</option><option>CAPES</option><option>NIH</option><option>Recursos Próprios</option><option>Convênio</option><option>Outro</option></select></div>
+      <div class="fg"><label class="fl">Grant/Processo</label><input class="fi" id="pjGr" placeholder="2023/12345-6"></div>
+    </div>
+    <div class="fg mb"><label class="fl">Orçamento Total (R$)</label><input class="fi" id="pjOr" type="number" placeholder="0"></div>
+    <div class="dvd"></div>
+    <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:10px;">Modalidades, Nº de Exames e Custo por Exame</div>
+    <div id="pjModSlots"></div>
+    <button class="btn bo btn-sm mb" onclick="addPjMod()">+ Adicionar Modalidade</button>
+    <div class="fg mb"><label class="fl">Tipos de Amostra</label>
+      <div class="cg" id="cgPjSj"><div class="chip" onclick="mchip('cgPjSj',this)">Voluntário Humano</div><div class="chip" onclick="mchip('cgPjSj',this)">Animal In Vivo</div><div class="chip" onclick="mchip('cgPjSj',this)">Post Mortem</div><div class="chip" onclick="mchip('cgPjSj',this)">Peça Anatômica</div><div class="chip" onclick="mchip('cgPjSj',this)">In Situ</div><div class="chip" onclick="mchip('cgPjSj',this)">Ex Situ</div></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Início</label><input class="fi" id="pjIn" type="date"></div>
+      <div class="fg"><label class="fl">Término Previsto</label><input class="fi" id="pjFm" type="date"></div>
+    </div>
+    <div class="fg"><label class="fl">Descrição</label><textarea class="ft" id="pjDs"></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlProj')">Cancelar</button><button class="btn bt" onclick="saveProj()">Salvar Projeto</button></div>
+  </div>
+</div>
+
+<!-- Equipamento -->
+<div class="ovl" id="ovlEquip">
+  <div class="modal" style="max-width:560px;">
+    <div class="mttl" id="equipMttl">🧲 Novo Equipamento</div>
+    <input type="hidden" id="equipEditId">
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Nome *</label><input class="fi" id="eqNm" placeholder="Ex: RM 7T Bruker"></div>
+      <div class="fg"><label class="fl">Modalidade</label>
+        <select class="fs" id="eqMod"><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>Ultrassom (US)</option><option>Virtangio</option><option>Medicina Nuclear</option><option>Outro</option></select>
+      </div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Instituto</label><select class="fs" id="eqInst"><option value="PISA">PISA/LIM44</option><option value="INRAD">INRAD</option></select></div>
+      <div class="fg"><label class="fl">Local / Sala</label><input class="fi" id="eqLocal" placeholder="Ex: Sala 3 — Bloco B"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Última Manutenção</label><input class="fi" id="eqMantLast" type="date"></div>
+      <div class="fg"><label class="fl">Próxima Manutenção</label><input class="fi" id="eqMantNext" type="date"></div>
+    </div>
+    <div class="fg mb"><label class="fl">Responsável</label><input class="fi" id="eqResp" placeholder="Nome do responsável"></div>
+    <div class="fg"><label class="fl">Observações</label><textarea class="ft" id="eqObs" style="min-height:56px;"></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlEquip')">Cancelar</button><button class="btn bt" onclick="saveEquip()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- Status Equipamento -->
+<div class="ovl" id="ovlEqStatus">
+  <div class="modal" style="max-width:500px;">
+    <div class="mttl">⚡ Alterar Status do Equipamento</div>
+    <div id="eqStatusInfo" style="background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13px;"></div>
+    <div class="fg"><label class="fl">Novo Status *</label>
+      <div class="cg" id="cgEqStatus">
+        <div class="chip" onclick="schip('cgEqStatus',this)">✅ Operacional</div>
+        <div class="chip" onclick="schip('cgEqStatus',this)">⚠️ Funcionando com Falhas</div>
+        <div class="chip" onclick="schip('cgEqStatus',this)">🔴 Não Operacional</div>
+        <div class="chip" onclick="schip('cgEqStatus',this)">🔧 Em Manutenção</div>
+      </div>
+    </div>
+    <div class="fg mt"><label class="fl">Descrição da Ocorrência *</label><textarea class="ft" id="eqStatusDesc" placeholder="Descreva o problema ou motivo..."></textarea></div>
+    <div class="fr c2 mt">
+      <div class="fg"><label class="fl">Seu Nome *</label><input class="fi" id="eqSigNm" placeholder="Nome completo"></div>
+      <div class="fg"><label class="fl">CRBM (se aplicável)</label><input class="fi" id="eqSigCRBM" placeholder="CRBM-1 XXXXX"></div>
+    </div>
+    <div class="al a-w mt">⚠️ Esta ação será registrada com data, hora e assinatura eletrônica.</div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlEqStatus')">Cancelar</button><button class="btn bt" onclick="confirmEqStatus()">Registrar Mudança</button></div>
+  </div>
+</div>
+
+<!-- Log Equipamento -->
+<div class="ovl" id="ovlEqLog">
+  <div class="modal" style="max-width:720px;">
+    <div class="mttl">📋 Histórico — <span id="eqLogName"></span></div>
+    <div class="tw"><table><thead><tr><th>Data/Hora</th><th>Status Anterior</th><th>Novo Status</th><th>Descrição</th><th>Usuário</th><th>Assinatura</th></tr></thead>
+      <tbody id="eqLogBody"><tr class="tr-e"><td colspan="6">Carregando...</td></tr></tbody>
+    </table></div>
+    <div class="fe mt"><button class="exp" onclick="expEqLog()">⬇ Exportar CSV</button><button class="btn bo btn-sm" onclick="ovlClose('ovlEqLog')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- Sujeito -->
+<div class="ovl" id="ovlSuj">
+  <div class="modal" style="max-width:560px;">
+    <div class="mttl" id="sujMttl">👥 Novo Sujeito</div>
+    <input type="hidden" id="sujEditId">
+    <div class="fg mb"><label class="fl">Tipo *</label>
+      <div class="cg" id="cgSjTp">
+        <div class="chip" onclick="schip('cgSjTp',this)">👤 Voluntário Humano</div>
+        <div class="chip" onclick="schip('cgSjTp',this)">🐭 Animal In Vivo</div>
+        <div class="chip" onclick="schip('cgSjTp',this)">🧬 Animal Post Mortem</div>
+        <div class="chip" onclick="schip('cgSjTp',this)">🫁 Peça Anatômica</div>
+        <div class="chip" onclick="schip('cgSjTp',this)">🔬 In Situ</div>
+        <div class="chip" onclick="schip('cgSjTp',this)">🧪 Ex Situ</div>
+      </div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Nome / Identificação *</label><input class="fi" id="sjNm" placeholder="Nome ou código"></div>
+      <div class="fg"><label class="fl">PACS</label><input class="fi" id="sjPACS" placeholder="Número PACS (se houver)"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Projeto</label><select class="fs" id="sjPj"><option value="">Selecione</option></select></div>
+      <div class="fg"><label class="fl">Instituto</label><select class="fs" id="sjInst"><option value="PISA">PISA/LIM44</option><option value="INRAD">INRAD</option></select></div>
+    </div>
+    <div class="fr c4 mb">
+      <div class="fg"><label class="fl">Nasc.</label><input class="fi" id="sjNs" type="date"></div>
+      <div class="fg"><label class="fl">Sexo</label><select class="fs" id="sjSx"><option value="">—</option><option>M</option><option>F</option><option>Outro</option><option>N/A</option></select></div>
+      <div class="fg"><label class="fl">Peso(kg)</label><input class="fi" id="sjPe" type="number" placeholder="—"></div>
+      <div class="fg"><label class="fl">Altura(m)</label><input class="fi" id="sjAl" type="number" step="0.01" placeholder="—"></div>
+    </div>
+    <div class="fg mb"><label class="fl">Espécie (animal)</label><input class="fi" id="sjEsp" placeholder="Ex: Rattus norvegicus"></div>
+    <div class="fg"><label class="fl">Observações</label><textarea class="ft" id="sjObs" style="min-height:56px;"></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlSuj')">Cancelar</button><button class="btn bt" onclick="saveSuj()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- Usuário -->
+<div class="ovl" id="ovlUsr">
+  <div class="modal" style="max-width:520px;">
+    <div class="mttl" id="usrMttl">👤 Novo Usuário</div>
+    <input type="hidden" id="usrEditId">
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Usuário *</label><input class="fi" id="uUsr" placeholder="ex: joao.silva"></div>
+      <div class="fg"><label class="fl">Senha *</label><input class="fi" id="uSen" type="password" placeholder="mín. 6 chars"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Nome Completo *</label><input class="fi" id="uNm" placeholder="Nome completo"></div>
+      <div class="fg"><label class="fl">E-mail</label><input class="fi" id="uEm" type="email" placeholder="email@usp.br"></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Perfil *</label>
+        <select class="fs" id="uPfl"><option value="admin">Administrador</option><option value="biomedico">Biomédico</option><option value="agendamento">Agendamento</option><option value="gestor">Gestor</option><option value="pesquisador">Pesquisador</option></select>
+      </div>
+      <div class="fg"><label class="fl">Instituto</label><select class="fs" id="uInst"><option value="PISA">PISA/LIM44</option><option value="INRAD">INRAD</option><option value="Ambos">Ambos</option></select></div>
+    </div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlUsr')">Cancelar</button><button class="btn bt" onclick="saveUsr()">Salvar Usuário</button></div>
+  </div>
+</div>
+
+<!-- Artigo -->
+<div class="ovl" id="ovlArt">
+  <div class="modal" style="max-width:560px;">
+    <div class="mttl">📄 Cadastrar Artigo</div>
+    <div class="fr c2 mb" style="align-items:flex-end;">
+      <div class="fg" style="margin:0;"><label class="fl">DOI</label><input class="fi" id="artDOI" placeholder="10.xxxx/xxxxx"></div>
+      <button class="btn bo btn-sm" onclick="buscarDOI()">🔍 Buscar</button>
+    </div>
+    <div id="doiRes" style="display:none;" class="al a-ok mb"></div>
+    <div class="fg mb"><label class="fl">Título *</label><input class="fi" id="artTit" placeholder="Título do artigo"></div>
+    <div class="fg mb"><label class="fl">Autores</label><input class="fi" id="artAut" placeholder="Autores"></div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Ano</label><input class="fi" id="artAno2" type="number" placeholder="2024"></div>
+      <div class="fg"><label class="fl">Revista</label><input class="fi" id="artRev" placeholder="Nome da revista"></div>
+    </div>
+    <div class="fg mb"><label class="fl">Referência Vancouver</label><textarea class="ft" id="artVan" style="min-height:56px;"></textarea></div>
+    <div class="fg"><label class="fl">URL / Link</label><input class="fi" id="artURL" type="url" placeholder="https://..."></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlArt')">Cancelar</button><button class="btn bt" onclick="saveArtigo()">Salvar Artigo</button></div>
+  </div>
+</div>
+
+
+<!-- Solicitar Máscara -->
+<div class="ovl" id="ovlMask">
+  <div class="modal" style="max-width:680px;">
+    <div class="mttl">📋 Solicitar confecção de máscara</div>
+    <div class="al a-i">Anexe o guideline da indústria e descreva o que o biomédico precisa confeccionar.</div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Título *</label><input class="fi" id="mkTitulo" placeholder="Ex: Máscara protocolo JASMINE"></div>
+      <div class="fg"><label class="fl">Indústria</label><input class="fi" id="mkIndustria" placeholder="Siemens, GE, Philips..."></div>
+    </div>
+    <div class="fr c3 mb">
+      <div class="fg"><label class="fl">Modalidade</label><select class="fs" id="mkModalidade"><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>Ultrassom (US)</option><option>Virtangio</option><option>Medicina Nuclear</option></select></div>
+      <div class="fg"><label class="fl">Equipamento</label><input class="fi" id="mkEquip" placeholder="Ex: RM Siemens 7T"></div>
+      <div class="fg"><label class="fl">Prioridade</label><select class="fs" id="mkPri"><option>Normal</option><option>Alta</option><option>Urgente</option></select></div>
+    </div>
+    <div class="fr c2 mb">
+      <div class="fg"><label class="fl">Prazo</label><input class="fi" id="mkPrazo" type="date"></div>
+      <div class="fg"><label class="fl">Responsável</label><input class="fi" id="mkResp" placeholder="Nome do biomédico/equipe"></div>
+    </div>
+    <div class="fg mb"><label class="fl">Descrição / orientação</label><textarea class="ft" id="mkDesc" placeholder="Descreva o protocolo, sequências, exames, observações e objetivo da máscara."></textarea></div>
+    <div class="fg mb"><label class="fl">Guideline / documento da indústria</label><input class="fi" id="mkFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"></div>
+    <div class="fg"><label class="fl">Link para outros documentos</label><input class="fi" id="mkOutros" placeholder="https://..."></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlMask')">Cancelar</button><button class="btn bt" onclick="saveMaskTask()">Salvar solicitação</button></div>
+  </div>
+</div>
+
+<!-- Enviar Máscara Pronta -->
+<div class="ovl" id="ovlMaskUpload">
+  <div class="modal" style="max-width:560px;">
+    <div class="mttl">📎 Enviar máscara pronta</div>
+    <div id="mkUpInfo" class="al a-n"></div>
+    <div class="fg mb"><label class="fl">Arquivo da máscara pronta *</label><input class="fi" id="mkReadyFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.png,.jpg,.jpeg"></div>
+    <div class="fg"><label class="fl">Observações do biomédico</label><textarea class="ft" id="mkBioObs" placeholder="O que foi confeccionado, pendências, validação, equipamento..."></textarea></div>
+    <div class="fe mt"><button class="btn bo" onclick="ovlClose('ovlMaskUpload')">Cancelar</button><button class="btn bk" onclick="uploadMaskReady()">Enviar máscara</button></div>
+  </div>
+</div>
+
+<!-- ═══ APP SHELL ═══ -->
+<div id="shell">
+  <nav class="sb" id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-ic"><svg viewBox="0 0 40 40" width="20" height="20" fill="none"><circle cx="20" cy="20" r="17" stroke="white" stroke-width="2"/><circle cx="20" cy="14" r="6" fill="white" opacity=".9"/><path d="M7 33 Q9 24 20 24 Q31 24 33 33" fill="white" opacity=".9"/></svg></div>
+      <div><div class="sb-n">PISApp/LIM44</div><div class="sb-s">LABIM · PISA</div></div>
+    </div>
+    <div class="sb-user"><div class="sb-av" id="sbAv">?</div><div><div class="sb-un" id="sbNm">—</div><div class="sb-ur" id="sbRl">—</div></div></div>
+    <div class="sb-nav" id="sbNav"></div>
+    <div class="sb-ft"><button class="lout" onclick="doLogout()">↩ Sair</button></div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-l"><button class="menu-b" onclick="sbToggle()">☰</button><div class="pg-ttl" id="pgTtl">Dashboard</div></div>
+      <div class="tb-r">
+        <div class="sync-w"><div class="sync-d" id="syncD"></div><span id="syncL">Conectando...</span></div>
+        <button class="btn bt btn-sm" onclick="abrirPortal()">+ Portal</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="sec" id="sec-dashboard">
+        <div class="g4 mb">
+          <div class="sc sc-t"><div class="sl">Exames Hoje</div><div class="sv" id="ds1">0</div><div class="ss" id="ds1s">—</div></div>
+          <div class="sc sc-n"><div class="sl">Solicitações Pendentes</div><div class="sv" id="ds2">0</div></div>
+          <div class="sc sc-g"><div class="sl">Projetos Ativos</div><div class="sv" id="ds3">0</div></div>
+          <div class="sc sc-y"><div class="sl">Sujeitos Cadastrados</div><div class="sv" id="ds4">0</div></div>
+        </div>
+        <div class="g2 mb">
+          <div class="card"><div class="ch"><div class="ct"><div class="cti">📈</div>Exames por Modalidade</div></div><div style="height:180px;"><canvas id="cMod"></canvas></div></div>
+          <div class="card"><div class="ch"><div class="ct"><div class="cti">📊</div>Status dos Exames</div></div><div style="height:180px;"><canvas id="cSts"></canvas></div></div>
+        </div>
+        <div class="g2 mb">
+          <div class="card"><div class="ch"><div class="ct"><div class="cti">🏛️</div>Por Instituto</div></div><div style="height:160px;"><canvas id="cInst"></canvas></div></div>
+          <div class="card"><div class="ch"><div class="ct"><div class="cti">💰</div>Uso Orçamentário por Projeto</div></div><div style="height:160px;"><canvas id="cFin"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><div class="cti">📋</div>Atividade Recente</div></div>
+          <div class="tw"><table><thead><tr><th>Data/Hora</th><th>Ação</th><th>Usuário</th><th>Detalhes</th></tr></thead><tbody id="tbLog"><tr class="tr-e"><td colspan="4">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- WORKLIST -->
+      <div class="sec" id="sec-worklist">
+        <div class="al a-i mb">📋 Exames do dia — sistema + Google Agenda. Use os filtros para localizar rapidamente por equipamento ou modalidade.</div>
+        <div class="wl-filter" id="wlFilter">
+          <span style="font-family:var(--m);font-size:11px;color:var(--tx3);">Filtrar:</span>
+          <button class="wlf-btn on" onclick="wlFilt('todos',this)">Todos</button>
+        </div>
+        <div class="fb mb" style="flex-wrap:wrap;gap:8px;">
+          <div class="fc"><span class="pill p-t" id="wlCount">0 exames</span><span class="pill p-y" id="wlCalCnt">0 Agenda</span></div>
+          <div class="fc"><input class="fi" id="wlDatePick" type="date" style="width:150px;padding:6px 9px;font-size:12px;" onchange="changeWLDate(this.value)"><span style="font-family:var(--m);font-size:11px;color:var(--tx3);" id="wlDate"></span><button class="btn bo btn-sm" onclick="loadWL()">🔄 Atualizar</button></div>
+        </div>
+        <div id="wlBox"><div style="text-align:center;padding:40px;color:var(--tx3);">Carregando worklist...</div></div>
+      </div>
+
+      <!-- AGENDA -->
+      <div class="sec" id="sec-agenda">
+        <div class="al a-n mb">📅 Agenda consolidada: exames confirmados no PISApp + uma ou mais agendas Google, como TC e RM 7T.</div>
+        <div class="g3 mb"><div class="sc sc-t"><div class="sl">Eventos no período</div><div class="sv" id="calTotal">0</div></div><div class="sc sc-y"><div class="sl">Google Agenda</div><div class="sv" id="calGoogle">0</div></div><div class="sc sc-g"><div class="sl">PISApp</div><div class="sv" id="calPisa">0</div></div></div>
+        <div class="cal-nav">
+          <div class="fc">
+            <button class="btn bo btn-sm" onclick="calNav(-1)">‹</button>
+            <div class="cal-title" id="calTitle">—</div>
+            <button class="btn bo btn-sm" onclick="calNav(1)">›</button>
+            <button class="btn bo btn-sm" onclick="calToday()">Hoje</button>
+          </div>
+          <div class="cal-view-btns">
+            <button class="cal-vbtn on" onclick="calSetView('day',this)">Dia</button>
+            <button class="cal-vbtn" onclick="calSetView('week',this)">Semana</button>
+            <button class="cal-vbtn" onclick="calSetView('month',this)">Mês</button>
+          </div>
+        </div>
+        <div id="calGrid">Carregando...</div>
+      </div>
+
+      <!-- SOLICITAÇÕES -->
+      <div class="sec" id="sec-solicitacoes">
+        <div class="fb mb">
+          <span class="pill p-y" id="solPC">0 pendentes</span>
+          <div class="fc"><button class="exp" onclick="expCSV('sol')">⬇ CSV</button><button class="exp" onclick="expINRADAll()">⬇ CSV INRAD</button><button class="btn bt btn-sm" onclick="abrirPortal()">+ Nova Solicitação</button></div>
+        </div>
+        <div class="card">
+          <div class="ct mb"><div class="cti">📥</div>Solicitações</div>
+          <div class="search-bar">
+            <input class="search-inp" placeholder="🔍 Buscar..." oninput="filterTb('tbSol',this.value)">
+            <select class="filter-sel" onchange="filterCol('tbSol',9,this.value)"><option value="">Todos os status</option><option>Pendente</option><option>Agendado</option></select>
+            <select class="filter-sel" onchange="filterCol('tbSol',6,this.value)"><option value="">Todos institutos</option><option>PISA</option><option>INRAD</option></select>
+          </div>
+          <div class="tw"><table><thead><tr><th>ID</th><th>Data</th><th>Pesquisador</th><th>Sujeito</th><th>PACS</th><th>Modalidades</th><th>Instituto</th><th>Projeto</th><th>Data Pref.</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tbSol"><tr class="tr-e"><td colspan="11">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- SUJEITOS -->
+      <div class="sec" id="sec-sujeitos">
+        <div class="fb mb">
+          <span class="pill p-t" id="sujC">0</span>
+          <div class="fc"><button class="exp" onclick="expCSV('suj')">⬇ CSV</button><button class="btn bt btn-sm" onclick="openSujModal()">+ Novo Sujeito</button></div>
+        </div>
+        <div class="card">
+          <div class="ct mb"><div class="cti">👥</div>Sujeitos e Pacientes</div>
+          <div class="search-bar">
+            <input class="search-inp" placeholder="🔍 Nome, PACS, projeto..." oninput="filterTb('tbSuj',this.value)">
+            <select class="filter-sel" onchange="filterCol('tbSuj',2,this.value)"><option value="">Todos os tipos</option><option>Voluntário Humano</option><option>Animal In Vivo</option><option>Animal Post Mortem</option><option>Peça Anatômica</option><option>In Situ</option><option>Ex Situ</option></select>
+            <select class="filter-sel" onchange="filterCol('tbSuj',4,this.value)"><option value="">Todos institutos</option><option>PISA</option><option>INRAD</option></select>
+          </div>
+          <div class="tw"><table><thead><tr><th>ID</th><th>Nome</th><th>Tipo</th><th>Projeto</th><th>Instituto</th><th>PACS</th><th>Nasc.</th><th>Sexo</th><th>Peso</th><th>Nº Exames</th><th>Origem</th><th>Ações</th></tr></thead><tbody id="tbSuj"><tr class="tr-e"><td colspan="12">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- EXAMES -->
+      <div class="sec" id="sec-exames">
+        <div class="fb mb">
+          <span class="pill p-n" id="exC">0</span>
+          <div class="fc">
+            <button class="exp" onclick="expCSV('ex')">⬇ CSV Exames</button>
+            <button class="exp" onclick="expQCSV('seg')" style="margin-left:3px;">⬇ Q.Seg CSV</button>
+            <button class="exp" onclick="expQCSV('pos')" style="margin-left:3px;">⬇ Q.Pós CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ct mb"><div class="cti">🔬</div>Histórico de Exames</div>
+          <div class="search-bar">
+            <input class="search-inp" placeholder="🔍 Código, sujeito, pesquisador, PACS..." oninput="filterTb('tbEx',this.value)">
+            <select class="filter-sel" onchange="filterCol('tbEx',7,this.value)"><option value="">Todas modalidades</option><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>Ultrassom</option><option>Virtangio</option><option>Medicina Nuclear</option></select>
+            <select class="filter-sel" onchange="filterCol('tbEx',9,this.value)"><option value="">Todos institutos</option><option>PISA</option><option>INRAD</option></select>
+            <select class="filter-sel" onchange="filterCol('tbEx',11,this.value)"><option value="">Todos os status</option><option>Agendado</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select>
+          </div>
+          <div class="tw"><table><thead><tr><th>Código</th><th>Data</th><th>Ini.</th><th>Fim</th><th>Sujeito</th><th>PACS</th><th>Equip.</th><th>Modalidade</th><th>Pesquisador</th><th>Instituto</th><th>Projeto</th><th>Status</th><th>Q.Seg</th><th>Pós</th></tr></thead><tbody id="tbEx"><tr class="tr-e"><td colspan="14">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PROJETOS -->
+      <div class="sec" id="sec-projetos">
+        <div class="fb mb">
+          <span class="pill p-g" id="projC">0</span>
+          <div class="fc"><button class="exp" onclick="expCSV('proj')">⬇ CSV</button><button class="btn bt btn-sm" onclick="openProjModal()">+ Novo Projeto</button></div>
+        </div>
+        <div id="projAcc"><div style="text-align:center;padding:40px;color:var(--tx3);">Carregando projetos...</div></div>
+      </div>
+
+      <!-- FINANCEIRO -->
+      <div class="sec" id="sec-financeiro">
+        <div class="fb mb"><div class="ct" style="font-size:16px;">💰 Painel Financeiro</div><button class="exp" onclick="expCSV('fin')">⬇ CSV</button></div>
+        <div class="g3 mb">
+          <div class="sc sc-g"><div class="sl">Orçamento Total</div><div class="sv" id="finOr" style="font-size:18px;">R$ 0</div></div>
+          <div class="sc sc-y"><div class="sl">Custo Realizado</div><div class="sv" id="finCu" style="font-size:18px;">R$ 0</div></div>
+          <div class="sc sc-t"><div class="sl">Saldo</div><div class="sv" id="finSa" style="font-size:18px;">R$ 0</div></div>
+        </div>
+        <div class="card">
+          <div class="ct mb"><div class="cti">💰</div>Controle por Projeto</div>
+          <div class="tw"><table><thead><tr><th>Projeto</th><th>Financiamento</th><th>Grant</th><th>PI</th><th>Instituto</th><th>Orçamento(R$)</th><th>Exames</th><th>Custo(R$)</th><th>Saldo(R$)</th><th>% Uso</th><th>Início</th><th>Término</th></tr></thead><tbody id="tbFin"><tr class="tr-e"><td colspan="12">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- EQUIPAMENTOS -->
+      <div class="sec" id="sec-equipamentos">
+        <div class="fb mb">
+          <span class="pill p-n" id="equipC">0</span>
+          <div class="fc"><button class="exp" onclick="expCSV('equip')">⬇ CSV</button><button class="btn bt btn-sm" onclick="openEquipModal()">+ Novo Equipamento</button></div>
+        </div>
+        <div class="g2" id="equipGrid"><div style="text-align:center;padding:40px;color:var(--tx3);">Carregando equipamentos...</div></div>
+      </div>
+
+      <!-- ACADÊMICO -->
+      <div class="sec" id="sec-academico">
+        <div class="fb mb">
+          <div class="fc"><span class="pill p-p" id="artC">0 artigos</span></div>
+          <button class="btn bt btn-sm" onclick="ovlOpen('ovlArt')">+ Cadastrar Artigo</button>
+        </div>
+        <div class="g3 mb">
+          <div class="sc sc-t"><div class="sl">Total de Artigos</div><div class="sv" id="artTotal">0</div></div>
+          <div class="sc sc-g"><div class="sl">Artigos este Ano</div><div class="sv" id="artAnoN">0</div></div>
+          <div class="sc sc-n"><div class="sl">Autores Únicos</div><div class="sv" id="artAutN">0</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><div class="cti">📄</div>Publicações</div></div>
+          <div class="tw"><table><thead><tr><th>Ano</th><th>Título</th><th>Autores</th><th>Revista</th><th>DOI</th><th>Ações</th></tr></thead><tbody id="tbArt"><tr class="tr-e"><td colspan="6">Nenhum artigo cadastrado.</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+
+      <!-- MÁSCARAS / GOVERNANÇA -->
+      <div class="sec" id="sec-mascaras">
+        <div class="fb mb">
+          <div>
+            <div class="ct" style="font-size:16px;">📋 Governança de Máscaras</div>
+            <div style="font-size:12px;color:var(--tx3);margin-top:3px;">Guidelines da indústria, solicitação de confecção e entrega das máscaras prontas.</div>
+          </div>
+          <div class="fc"><span class="pill p-p" id="maskC">0 solicitações</span><button class="btn bt btn-sm" onclick="openMaskModal()">+ Solicitar máscara</button></div>
+        </div>
+        <div class="card">
+          <div class="search-bar">
+            <input class="search-inp" placeholder="🔍 Buscar por título, modalidade, indústria, responsável..." oninput="filterTb('tbMask',this.value)">
+            <select class="filter-sel" onchange="filterCol('tbMask',6,this.value)"><option value="">Todos status</option><option>Pendente</option><option>Em confecção</option><option>Entregue</option><option>Revisão</option><option>Cancelado</option></select>
+          </div>
+          <div class="tw"><table><thead><tr><th>ID</th><th>Título</th><th>Indústria</th><th>Modalidade</th><th>Prazo</th><th>Responsável</th><th>Status</th><th>Guideline</th><th>Máscara pronta</th><th>Ações</th></tr></thead><tbody id="tbMask"><tr class="tr-e"><td colspan="10">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="sec" id="sec-admin">
+        <div class="fb mb"><div class="ct" style="font-size:16px;">⚙️ Administração</div><button class="btn bt btn-sm" onclick="openUsrModal()">+ Novo Usuário</button></div>
+        <div class="card">
+          <div class="ct mb"><div class="cti">👤</div>Usuários do Sistema</div>
+          <div class="al a-n mb">Os usuários são gerenciados pela planilha Google Sheets (aba <strong>Usuarios</strong>). Use "+ Novo Usuário" para adicionar via app ou edite a planilha diretamente.</div>
+          <div class="tw"><table><thead><tr><th>Usuário</th><th>Nome</th><th>Perfil</th><th>Instituto</th><th>E-mail</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tbUsr"><tr class="tr-e"><td colspan="7">Carregando...</td></tr></tbody></table></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" onerror="console.warn('Chart.js indisponível')"></script>
+<script>
+'use strict';
+
+/* ── ROLES ── */
+const ROLES = {
+  admin:       {lbl:'Administrador', nav:['worklist','agenda','solicitacoes','sujeitos','exames','dashboard','projetos','financeiro','mascaras','equipamentos','academico','admin']},
+  biomedico:   {lbl:'Biomédico',     nav:['worklist','agenda','solicitacoes','sujeitos','exames','mascaras','equipamentos']},
+  agendamento: {lbl:'Agendamento',   nav:['worklist','agenda','solicitacoes']},
+  gestor:      {lbl:'Gestor',        nav:['solicitacoes','sujeitos','exames','dashboard','projetos','financeiro','mascaras','equipamentos','academico']},
+  pesquisador: {lbl:'Pesquisador',   nav:[]},
+};
+
+const NAVDEF = [
+  {id:'worklist',     lbl:'Worklist',      ic:'📋', g:'Principal'},
+  {id:'agenda',       lbl:'Agenda',        ic:'📅', g:'Principal'},
+  {id:'solicitacoes', lbl:'Solicitações',  ic:'📥', g:'Solicitações'},
+  {id:'sujeitos',     lbl:'Sujeitos',      ic:'👥', g:'Clínico'},
+  {id:'exames',       lbl:'Exames',        ic:'🔬', g:'Clínico'},
+  {id:'dashboard',    lbl:'Dashboard',     ic:'📊', g:'Governança'},
+  {id:'projetos',     lbl:'Projetos',      ic:'📁', g:'Governança'},
+  {id:'financeiro',   lbl:'Financeiro',    ic:'💰', g:'Governança'},
+  {id:'mascaras',     lbl:'Máscaras',      ic:'📋', g:'Governança'},
+  {id:'equipamentos', lbl:'Equipamentos',  ic:'🧲', g:'Sistema'},
+  {id:'academico',    lbl:'Acadêmico',     ic:'📄', g:'Sistema'},
+  {id:'admin',        lbl:'Administração', ic:'⚙️', g:'Sistema'},
+];
+
+/* ── SCRIPT URL (injetada pelo Apps Script) ── */
+/* ── API EXTERNA: GITHUB PAGES → APPS SCRIPT ── */
+var SCRIPT_URL = (window.PISAPP_API_URL || '').trim();
+var PORTAL_URL = (window.PISAPP_PORTAL_URL || 'portal.html').trim();
+
+function parseApiResponseText(txt){
+  try { return JSON.parse(txt); }
+  catch(e){ return {ok:false,msg:'Resposta inválida da API',raw:String(txt||'').slice(0,180)}; }
+}
+
+function apiJSONP(action,data={}){
+  return new Promise(resolve=>{
+    if(!SCRIPT_URL || SCRIPT_URL.includes('COLE_AQUI')){
+      resolve({ok:false,msg:'Configure PISAPP_API_URL no arquivo config.js'});
+      return;
+    }
+    const payload = JSON.stringify({action,data});
+    const cb = 'pisapp_cb_' + Date.now() + '_' + Math.floor(Math.random()*100000);
+    const url = SCRIPT_URL + (SCRIPT_URL.includes('?')?'&':'?') + 'api=1&callback=' + encodeURIComponent(cb) + '&payload=' + encodeURIComponent(payload);
+    if(url.length > 180000){
+      resolve({ok:false,msg:'Payload muito grande para JSONP. Upload grande exige proxy/API com CORS.'});
+      return;
+    }
+    const sc = document.createElement('script');
+    const timer = setTimeout(()=>{cleanup();resolve({ok:false,msg:'Tempo esgotado ao chamar API'});},45000);
+    function cleanup(){clearTimeout(timer);try{delete window[cb];}catch(e){window[cb]=undefined;} if(sc.parentNode) sc.parentNode.removeChild(sc);}
+    window[cb] = r => { cleanup(); resolve(typeof r==='string'?parseApiResponseText(r):r); };
+    sc.onerror = () => { cleanup(); resolve({ok:false,msg:'Falha ao carregar API via JSONP'}); };
+    sc.src = url;
+    document.head.appendChild(sc);
+  });
+}
+
+function api(action,data={}){
+  setSyncBusy();
+  const payload = JSON.stringify({action,data});
+  if(!SCRIPT_URL || SCRIPT_URL.includes('COLE_AQUI')){
+    setSyncErr();
+    return Promise.resolve({ok:false,msg:'Configure PISAPP_API_URL no arquivo config.js'});
+  }
+  return fetch(SCRIPT_URL,{method:'POST',body:payload,redirect:'follow'})
+    .then(r=>r.text())
+    .then(txt=>{setSyncOk();return parseApiResponseText(txt);})
+    .catch(async err=>{
+      // Fallback para ambientes em que o navegador bloqueia POST/CORS do Apps Script.
+      const r = await apiJSONP(action,data);
+      if(r && r.ok) setSyncOk(); else setSyncErr();
+      return r.ok ? r : {ok:false,msg:(err&&err.message?err.message:'Erro de conexão') + ' | Fallback: ' + (r.msg||'falhou')};
+    });
+}
+
+
+/* ── STATE ── */
+let DB={sol:[],suj:[],ex:[],proj:[],fin:[],equip:[],log:[],artigos:[],masks:[]};
+let calEvents=[], calDate=new Date(), calView='day';
+let curUser=null,curRole=null,curNome='',curInst='PISA';
+let wlFilterVal='todos', wlSelectedDate=null;
+let curStartExame=null, curPosIdx=null, curCancelCod=null;
+let curVincEv=null, curEqStatusId=null, curEqLogId=null;
+let curAgdSol=null, agdSlots=[];
+let sigDone=false, qFile=null, qFileB64=null;
+let charts={};
+
+/* ── Q DATA ── */
+const Q_SEG=["1. Já realizou RM antes?","2. Tem claustrofobia?","3. Já foi submetido a alguma cirurgia cardíaca?","3.1. Usa marca-passo cardíaco ou desfibrilador interno?","4. Já foi submetido a alguma cirurgia de cabeça?","4.1. Tem clipe ou placa de metal na cabeça?","4.2. Usa prótese metálica interna no ouvido ou aparelho de surdez?","4.3. Utiliza neuroestimuladores?","5. Já foi submetido a alguma cirurgia ortopédica?","5.1. Tem alguma prótese? Onde?","5.2. Tem fixação metálica ortopédica? Onde?","6. Já foi submetido a alguma cirurgia no abdome?","6.1. Foi colocado clipe ou grampo metálico?","7. Tem prótese mamária?","8. Tem expansor mamário?","9. Já sofreu ferimento com estilhaço de metal ou arma de fogo?","10. Trabalha em local onde manipula metais?","11. Utiliza material de acupuntura?","12. Utiliza prótese dentária ou contenção?","13. Tem sutura metálica ou piercing?","14. Tem tatuagem ou maquiagem definitiva?","15. Utiliza bomba de infusão?","16. Possui cateter ou filtro vascular?","17. Pode estar ou está grávida?"];
+const Q_CONTR=["1. Apresenta alguma alergia?","2. É asmático?","3. Está amamentando?","4. Mais de 60 anos?","5. Tem pressão alta?","6. Tem Diabetes?","7. Tem gota?","8. Já fez uso de contraste?","8.1. Teve reação alérgica ao contraste?","9. Já realizou cirurgia renal?","10. Tem problema renal?","11. Tem proteína na urina?","12. Tem insuficiência renal?","12.1. Faz Diálise?"];
+const Q_DESC=["1. Sentiu desconforto durante o exame?","2. Desconforto com a temperatura?","3. Desconforto com a duração?","4. Desconforto com o barulho?","5. Desconforto com o posicionamento?","6. Desconforto com a largura do tubo?","7. Desconforto estando deitado?","8. Sentiu-se isolado?","9. Sentiu espasmos?","10. Sentiu calor?"];
+const Q_SENS=["11. Sentiu gosto metálico?","12. Sentiu vertigem?","13. Sentiu náusea?","14. Suou durante o exame?","15. Sentiu dor de cabeça?","16. Sentiu medo?","17. Sentiu taquicardia?","18. Sentiu flashes de luz?","19. Se sentiu atordoado?"];
+
+/* ── UTILS ── */
+const ge=id=>document.getElementById(id);
+const qs=s=>document.querySelector(s);
+const qsa=s=>document.querySelectorAll(s);
+const ce=t=>document.createElement(t);
+const v=id=>ge(id)?ge(id).value:'';
+function localDateISO(dt=new Date()){
+  const y=dt.getFullYear();
+  const m=String(dt.getMonth()+1).padStart(2,'0');
+  const d=String(dt.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+const today=()=>localDateISO(new Date());
+function normDate(v){
+  if(!v) return '';
+  if(v instanceof Date) return localDateISO(v);
+  const s=String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  const m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if(m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+  const d=new Date(s);
+  return isNaN(d)?s:localDateISO(d);
+}
+function normTime(v){
+  if(v===0) return '00:00';
+  if(!v) return '';
+  if(v instanceof Date) return v.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  if(typeof v==='number'){
+    const total=Math.round((v%1)*24*60);
+    const hh=String(Math.floor(total/60)%24).padStart(2,'0');
+    const mm=String(total%60).padStart(2,'0');
+    return `${hh}:${mm}`;
+  }
+  const s=String(v).trim();
+  const m=s.match(/(\d{1,2}):(\d{2})/);
+  return m?`${String(m[1]).padStart(2,'0')}:${m[2]}`:s;
+}
+function itemHoraAgendada(item){
+  return normTime(firstVal(item,['HoraIni','HoraAgendada','hora','start'],''));
+}
+function wlDateValue(){ return wlSelectedDate || today(); }
+
+function firstVal(obj, keys, def=''){
+  if(!obj) return def;
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const map={};
+  Object.keys(obj).forEach(k=>{map[norm(k)] = k;});
+  for(const k of keys){
+    const real = (obj[k] !== undefined) ? k : map[norm(k)];
+    if(real !== undefined && obj[real] !== null && String(obj[real]).trim() !== '') return obj[real];
+  }
+  return def;
+}
+function solById(id){
+  if(!id) return null;
+  return (DB.sol||[]).find(s => String(s['ID']||s.id||'') === String(id)) || null;
+}
+function parseJSONSafe(v){
+  if(!v) return {};
+  if(typeof v === 'object') return v;
+  try{return JSON.parse(v);}catch(e){return {};}
+}
+function exameSujeito(item){
+  const s = solById(item['SolID']||item.solID||item.solid||'');
+  const inrad = parseJSONSafe(s && (s['INRADDados']||s.inradDados));
+  return firstVal(item,['Sujeito','sujeito','Nome','nome'], firstVal(s||{},['Sujeito','sujeito','Nome','nome'], inrad.nomePaciente || '—'));
+}
+function examePACS(item){
+  const s = solById(item['SolID']||item.solID||item.solid||'');
+  const inrad = parseJSONSafe(s && (s['INRADDados']||s.inradDados));
+  return firstVal(item,['PACS','pacs'], firstVal(s||{},['PACS','pacs'], inrad.pacs || ''));
+}
+function examePesq(item){
+  const s = solById(item['SolID']||item.solID||item.solid||'');
+  return firstVal(item,['Pesquisador','pesquisador'], firstVal(s||{},['Pesquisador','pesquisador'],'—'));
+}
+function exameProjeto(item){
+  const s = solById(item['SolID']||item.solID||item.solid||'');
+  return firstVal(item,['Projeto','projeto'], firstVal(s||{},['Projeto','projeto'],'—'));
+}
+
+function exameSol(item){
+  return solById(item['SolID']||item.solID||item.solid||'') || {};
+}
+function exameContraste(item){
+  const s=exameSol(item);
+  const v=firstVal(item,['Contraste','contraste'], firstVal(s,['Contraste','contraste'],''));
+  return /^sim$/i.test(String(v||'').trim());
+}
+function examePedidoUrl(item){
+  const s=exameSol(item);
+  return firstVal(item,['ArquivoURL','PedidoURL','ArquivoAnexo','arquivoAnexo'], firstVal(s,['ArquivoURL','PedidoURL','ArquivoAnexo','arquivoAnexo'],''));
+}
+async function openPedido(dbI){
+  const item=DB.ex[dbI];
+  if(!item){toast('Exame não encontrado na lista.','warn');return;}
+  let url=examePedidoUrl(item);
+
+  if(!url){
+    const r=await api('getPedidoMedico',{
+      cod:item['Cod']||item.cod,
+      solID:item['SolID']||item.solID||item.SOLID||'',
+      sujeito:exameSujeito(item),
+      pacs:examePACS(item),
+      modalidade:firstVal(item,['Modalidade','modalidade'],''),
+      projeto:firstVal(item,['Projeto','projeto'],'')
+    });
+    if(r&&r.ok) url=r.url;
+  }
+
+  if(!url){
+    toast('Nenhum pedido médico/anexo encontrado. Verifique na aba Solicitações se as colunas ArquivoNome e ArquivoURL estão preenchidas para esta solicitação.', 'warn');
+    return;
+  }
+  window.open(url,'_blank');
+}
+function openContraste(dbI){
+  openQSeg(dbI);
+  setTimeout(()=>toast('As respostas de contraste aparecem no bloco “Questões de Contraste”.'),350);
+}
+function exameAmostras(item){
+  const s = solById(item['SolID']||item.solID||item.solid||'');
+  return firstVal(item,['Amostras','amostras'], firstVal(s||{},['Amostras','amostras'],''));
+}
+const arr=a=>Array.isArray(a)?a.join('; '):(a||'');
+
+/* ── API ── */
+function setSyncOk()  {ge('syncD').className='sync-d ok';  ge('syncL').textContent='Conectado';}
+function setSyncErr() {ge('syncD').className='sync-d err'; ge('syncL').textContent='Erro';}
+function setSyncBusy(){ge('syncD').className='sync-d busy';ge('syncL').textContent='Sincronizando...';}
+
+/* ── LOGIN ── */
+async function doLogin(){
+  const u=v('lUser').trim(),p=v('lPass'),r=v('lRole');
+  if(!u||!p||!r){ge('lErr').style.display='block';return;}
+  ge('lErr').style.display='none';
+  const res=await api('login',{usuario:u,senha:p,perfil:r});
+  if(!res.ok){ge('lErr').textContent=res.msg||'Credenciais inválidas.';ge('lErr').style.display='block';return;}
+  curUser=res.usuario;curRole=res.perfil;curNome=res.nome;curInst=res.instituto||'PISA';
+  if(curRole==='pesquisador'){abrirPortal();ge('lErr').textContent='Perfil pesquisador: acesse o Portal aberto.';ge('lErr').style.display='block';return;}
+  ge('loginScreen').style.display='none';
+  ge('shell').classList.add('on');
+  buildSidebar();
+  await loadAll();
+  initApp();
+}
+
+function doLogout(){
+  curUser=null;curRole=null;
+  ge('shell').classList.remove('on');
+  ge('loginScreen').style.display='flex';
+  ge('lPass').value='';ge('lRole').value='';
+}
+
+/* ── SIDEBAR ── */
+function buildSidebar(){
+  const role=ROLES[curRole]||ROLES.agendamento;
+  ge('sbAv').textContent=curUser.slice(0,2).toUpperCase();
+  ge('sbNm').textContent=curNome||curUser;
+  ge('sbRl').textContent=role.lbl+(curInst?' · '+curInst:'');
+  const nav=ge('sbNav');nav.innerHTML='';
+  let lastG='';
+  NAVDEF.forEach(item=>{
+    if(!role.nav.includes(item.id))return;
+    if(item.g!==lastG){const g=ce('div');g.className='nav-sec';g.textContent=item.g;nav.appendChild(g);lastG=item.g;}
+    const el=ce('div');el.className='nav-i';el.id='ni-'+item.id;
+    el.innerHTML=`<span class="nav-ic">${item.ic}</span> ${item.lbl}`;
+    el.onclick=()=>navTo(item.id);
+    nav.appendChild(el);
+  });
+}
+
+function navTo(id){
+  qsa('.sec').forEach(s=>s.classList.remove('on'));
+  qsa('.nav-i').forEach(n=>n.classList.remove('on'));
+  const sec=ge('sec-'+id);if(sec)sec.classList.add('on');
+  const ni=ge('ni-'+id);if(ni)ni.classList.add('on');
+  const def=NAVDEF.find(n=>n.id===id);
+  ge('pgTtl').textContent=def?def.lbl:id;
+  sbClose();
+  refreshSec(id);
+}
+
+async function refreshSec(id){
+  if(['dashboard','worklist','agenda','solicitacoes','sujeitos','exames','projetos','financeiro','equipamentos','academico','admin','mascaras'].includes(id)){
+    await loadAll();
+  }
+  if(id==='dashboard'){renderDash();setTimeout(drawCharts,80);}
+  if(id==='worklist')loadWL();
+  if(id==='agenda')renderCal();
+  if(id==='solicitacoes')renderSol();
+  if(id==='sujeitos')renderSuj();
+  if(id==='exames')renderEx();
+  if(id==='projetos')renderProj();
+  if(id==='financeiro')renderFin();
+  if(id==='equipamentos')renderEquip();
+  if(id==='academico')renderAcad();
+  if(id==='mascaras')renderMasks();
+  if(id==='admin')renderAdmin();
+}
+
+function sbToggle(){ge('sidebar').classList.toggle('open');ge('mobOvl').classList.toggle('on');}
+function sbClose(){ge('sidebar').classList.remove('open');ge('mobOvl').classList.remove('on');}
+
+/* ── INIT ── */
+function initApp(){
+  wlSelectedDate=today();
+  if(ge('wlDatePick')) ge('wlDatePick').value=wlSelectedDate;
+  updateWLDateLabel();
+  buildPosQs();
+  populateDDs();
+  buildWLFilters();
+  navTo('dashboard');
+}
+
+async function loadAll(){
+  const res=await api('getAll');
+  if(!res.ok){toast('Erro ao carregar dados: '+res.msg,'err');return;}
+  DB.sol=res.sol||[];DB.suj=res.suj||[];DB.ex=res.ex||[];DB.proj=res.proj||[];
+  DB.fin=res.fin||[];DB.equip=res.equip||[];DB.log=res.log||[];DB.artigos=res.artigos||[];DB.masks=res.masks||[];
+  setSyncOk();
+  populateDDs();
+  buildWLFilters();
+}
+
+/* ── DROPDOWNS DINÂMICOS ── */
+function populateDDs(){
+  // Projetos
+  ['sjPj','vincProj'].forEach(sid=>{
+    const el=ge(sid);if(!el)return;
+    const cur=el.value;el.innerHTML='<option value="">Selecione</option>';
+    DB.proj.filter(p=>(p['Status']||'Ativo')==='Ativo').forEach(p=>{
+      const nm=p['Nome']||p.nome||'';
+      const op=ce('option');op.value=nm;op.textContent=nm;el.appendChild(op);
+    });
+    if(cur)el.value=cur;
+  });
+  // Equipamentos
+  const eqEl=ge('vincEquip');
+  if(eqEl){
+    eqEl.innerHTML='<option value="">Selecione</option>';
+    DB.equip.forEach(eq=>{const op=ce('option');op.value=eq['Nome']||'';op.textContent=(eq['Nome']||'')+(eq['Instituto']?' ('+eq['Instituto']+')':'');eqEl.appendChild(op);});
+  }
+}
+
+/* ── WL FILTER BUTTONS ── */
+function buildWLFilters(){
+  const bar=ge('wlFilter');if(!bar)return;
+  while(bar.children.length>2)bar.removeChild(bar.lastChild);
+  const mods=['RM 7T','TC','RM Clínica','RM 3T','RX','US','Virtangio','Med. Nuclear'];
+  mods.forEach(m=>{
+    const btn=ce('button');btn.className='wlf-btn';btn.textContent=m;
+    btn.onclick=()=>wlFilt(m,btn);
+    bar.appendChild(btn);
+  });
+  // Add equipamentos
+  DB.equip.forEach(eq=>{
+    const nm=eq['Nome']||'';if(!nm||mods.includes(nm))return;
+    const btn=ce('button');btn.className='wlf-btn';btn.textContent=nm;
+    btn.onclick=()=>wlFilt(nm,btn);
+    bar.appendChild(btn);
+  });
+}
+
+function wlFilt(val,btn){
+  wlFilterVal=val;
+  qsa('.wlf-btn').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderWLItems();
+}
+
+/* ── DASHBOARD ── */
+function renderDash(){
+  const t=today();
+  const hoje=DB.ex.filter(e=>(e['Data']||e.data||'')==t);
+  ge('ds1').textContent=hoje.length;
+  ge('ds1s').textContent=[...new Set(hoje.map(e=>e['Modalidade']||''))].slice(0,3).join(', ')||'—';
+  ge('ds2').textContent=DB.sol.filter(s=>(s['Status']||'Pendente')==='Pendente').length;
+  ge('ds3').textContent=DB.proj.filter(p=>(p['Status']||'Ativo')==='Ativo').length;
+  ge('ds4').textContent=DB.suj.length;
+  const tb=ge('tbLog');
+  if(!DB.log.length){tb.innerHTML='<tr class="tr-e"><td colspan="4">Sem atividade ainda.</td></tr>';return;}
+  tb.innerHTML=DB.log.slice(0,10).map(a=>`<tr><td style="font-family:var(--m);font-size:11px;">${a['Data/Hora']||''}</td><td><strong>${a['Ação']||''}</strong></td><td>${a['Usuário']||''}</td><td style="color:var(--tx2);font-size:12px;">${a['Detalhes']||''}</td></tr>`).join('');
+}
+
+function drawCharts(){
+  if(typeof Chart==='undefined')return;
+  const C=['#2DBFAD','#1B2A4A','#8B5CF6','#F59E0B','#EF4444','#10B981','#4285F4','#F97316'];
+  const mk=(id,type,labels,data,colors,lbl)=>{
+    const el=ge(id);if(!el)return;
+    if(charts[id])charts[id].destroy();
+    charts[id]=new Chart(el,{type,data:{labels,datasets:[{label:lbl||'',data,backgroundColor:colors,borderColor:colors,borderWidth:type==='bar'?0:2}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:(type==='doughnut'||type==='pie')?'right':'top',labels:{font:{size:10},padding:8}}},
+        scales:type==='bar'?{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}:{}}});
+  };
+  const mods=['RM 7T','TC','RM Clínica','RM 3T','RX','US','Virtangio','Med.Nuc.'];
+  mk('cMod','bar',mods,mods.map(m=>DB.ex.filter(e=>(e['Modalidade']||'').includes(m.replace('Med.Nuc.','Nuclear'))).length),C,'Exames');
+  const sts=['Agendado','Em andamento','Concluído','Cancelado'];
+  mk('cSts','doughnut',sts,sts.map(s=>DB.ex.filter(e=>(e['Status']||'')==s).length),[C[0],C[2],C[5],C[4]]);
+  mk('cInst','pie',['PISA/LIM44','INRAD'],[DB.ex.filter(e=>(e['Instituto']||'PISA').includes('PISA')).length,DB.ex.filter(e=>(e['Instituto']||'').includes('INRAD')).length],[C[0],C[2]]);
+  const pNms=DB.proj.slice(0,6).map(p=>p['Nome']||'');
+  mk('cFin','bar',pNms,DB.proj.slice(0,6).map(p=>{
+    const orc=parseFloat(p['OrcamentoTotal']||0);
+    const exs=DB.ex.filter(e=>(e['Projeto']||'')===(p['Nome']||'')&&['Em andamento','Concluído'].includes(e['Status']||'')).length;
+    return orc>0?Math.min(100,Number((exs*1000/orc*100).toFixed(2))):0;
+  }),C.slice(0,6),'% Uso');
+}
+
+/* ── WORKLIST ── */
+async function loadWL(){
+  await loadAll();
+  const t=wlDateValue();
+  if(ge('wlDatePick')) ge('wlDatePick').value=t;
+  updateWLDateLabel();
+  const r=await api('getCalendar',{date:t,view:'day'});
+  calEvents=r.ok?(r.events||[]):[];
+  renderWLItems();
+}
+
+function updateWLDateLabel(){
+  const t=wlDateValue();
+  const d=new Date(t+'T00:00:00');
+  if(ge('wlDate')) ge('wlDate').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+}
+
+function changeWLDate(v){
+  wlSelectedDate=v||today();
+  loadWL();
+}
+
+function renderWLItems(){
+  const t=wlDateValue();
+  let items=DB.ex.filter(e=>normDate(e['Data']||e.data||'')===t);
+  if(wlFilterVal!=='todos'){
+    items=items.filter(e=>(e['Modalidade']||'').includes(wlFilterVal)||(e['Equipamento']||'').includes(wlFilterVal));
+  }
+  const calOnly=calEvents.filter(ev=>!items.some(e=>String(e['CalID']||e.calId||'')===String(ev.id||'')));
+  ge('wlCount').textContent=items.length+' exames';
+  ge('wlCalCnt').textContent=calOnly.length+' Agenda';
+
+  const box=ge('wlBox');
+  if(!items.length&&!calOnly.length){
+    box.innerHTML='<div style="text-align:center;padding:40px;color:var(--tx3);">📋 Nenhum exame agendado para esta data.</div>';
+    return;
+  }
+
+  items.sort((a,b)=>itemHoraAgendada(a).localeCompare(itemHoraAgendada(b)));
+  calOnly.sort((a,b)=>normTime(a.start||'').localeCompare(normTime(b.start||'')));
+
+  let html='';
+  items.forEach(item=>{
+    const dbI=DB.ex.indexOf(item);
+    const cod=item['Cod']||item.cod||'—';
+    const suj=exameSujeito(item);
+    const pacs=examePACS(item);
+    const mod=firstVal(item,['Modalidade','mod'],'—');
+    const equip=firstVal(item,['Equipamento','equip'],'');
+    const pesq=examePesq(item);
+    const status=item['Status']||item.status||'Agendado';
+    const hora=itemHoraAgendada(item)||'—';
+    const assinado=item['QSegAssinado']==='Sim';
+    const posOk=item['QPosOK']==='Sim';
+    const isVol=String(exameAmostras(item)).toLowerCase().includes('volunt') || String(exameSujeito(item)).trim() !== '—';
+    const isRM=(mod||'').match(/RM|7T/i);
+    const needsQ=isVol&&isRM;
+    const isCal=(item['SolID']||'').startsWith('CAL-');
+
+    const stCls={'Agendado':'ss2','Em andamento':'sr','Concluído':'sd','Cancelado':'sc2'}[status]||'sw';
+
+    const hasPedido = !isCal || !!examePedidoUrl(item); // no Portal, o botão aparece sempre; se não houver anexo, mostra alerta
+    const hasContraste=exameContraste(item);
+    let ac='';
+    if(status==='Cancelado'){
+      ac=`<span style="font-size:11px;color:var(--red);">✗ Cancelado</span>`;
+      if(hasPedido)ac+=` <button class="btn bo btn-xs" onclick="openPedido(${dbI})">📎 Pedido</button>`;
+    } else if(status==='Concluído'){
+      ac=`<span style="font-size:11px;color:var(--grd);">✓ Concluído</span>`;
+      ac+=` <button class="btn bo btn-xs" onclick="openQSeg(${dbI})">🛡️ Q.Seg${assinado?' ✅':''}</button>`;
+      if(hasContraste)ac+=` <button class="btn by btn-xs" onclick="openContraste(${dbI})">💉 Contraste</button>`;
+      ac+=` <button class="btn bp btn-xs" onclick="openQPos(${dbI})">📊 Pós${posOk?' ✅':''}</button>`;
+      if(hasPedido)ac+=` <button class="btn bo btn-xs" onclick="openPedido(${dbI})">📎 Pedido</button>`;
+    } else if(status==='Em andamento'){
+      ac+=`<button class="btn bo btn-xs" onclick="openQSeg(${dbI})">🛡️ Q.Seg${assinado?' ✅':''}</button>`;
+      if(hasContraste)ac+=` <button class="btn by btn-xs" onclick="openContraste(${dbI})">💉 Contraste</button>`;
+      ac+=` <button class="btn bp btn-xs" onclick="openQPos(${dbI})">📊 Pós${posOk?' ✅':''}</button>`;
+      if(hasPedido)ac+=` <button class="btn bo btn-xs" onclick="openPedido(${dbI})">📎 Pedido</button>`;
+      ac+=` <button class="btn bk btn-xs" onclick="doneExame(${dbI})">✓ Concluir</button>`;
+      ac+=` <button class="btn br btn-xs" onclick="openCancel('${cod}')">✗ Cancelar</button>`;
+    } else {
+      ac+=`<button class="btn bo btn-xs" onclick="openQSeg(${dbI})">🛡️ Q.Seg${assinado?' ✅':''}</button>`;
+      if(hasContraste)ac+=` <button class="btn by btn-xs" onclick="openContraste(${dbI})">💉 Contraste</button>`;
+      if(hasPedido)ac+=` <button class="btn bo btn-xs" onclick="openPedido(${dbI})">📎 Pedido</button>`;
+      ac+=` <button class="btn bt btn-xs" onclick="openStart(${dbI})">▶ Iniciar</button>`;
+      ac+=` <button class="btn br btn-xs" onclick="openCancel('${cod}')">✗ Cancelar</button>`;
+    }
+
+    html+=`<div class="wl-i ${status==='Em andamento'?'run':''} ${status==='Concluído'?'done':''} ${status==='Cancelado'?'cancelled':''}">
+      <div class="wl-h">${hora}</div><div class="wl-sp"></div>
+      <div class="wl-inf">
+        <div class="wl-cd">${cod}${isCal?' <span style="color:var(--yed);">📅</span>':''}${assinado?' <span style="color:var(--grd);">✅</span>':''}</div>
+        <div class="wl-nm">${suj}</div>
+        ${pacs?`<div class="wl-pacs">PACS: ${pacs}</div>`:''}
+        <div class="wl-mt">${pesq} · <strong>${mod}</strong>${equip?' · '+equip:''}</div>
+      </div>
+      <span class="sts ${stCls}">${status}</span>
+      <div class="wl-ac">${ac}</div>
+    </div>`;
+  });
+
+  calOnly.forEach(ev=>{
+    const safeEv=JSON.stringify(ev).replace(/'/g,"&#39;");
+    html+=`<div class="wl-i cal">
+      <div class="wl-h">${normTime(ev.start)||'—'}</div><div class="wl-sp"></div>
+      <div class="wl-inf">
+        <div class="wl-cd" style="color:var(--yed);">📅 Google Agenda</div>
+        <div class="wl-nm">${ev.title}</div>
+        <div class="wl-mt">${ev.desc||''}</div>
+      </div>
+      <span class="sts sw">externo</span>
+      <div class="wl-ac"><button class="btn bo btn-xs" onclick='openVinc(${safeEv})'>🔗 Vincular</button></div>
+    </div>`;
+  });
+
+  box.innerHTML=html;
+}
+
+/* ── INICIAR EXAME ── */
+function openStart(dbI){
+  const item=DB.ex[dbI];
+  const suj=exameSujeito(item);
+  const t=wlDateValue();
+  // Todos os exames do mesmo sujeito na data selecionada ainda Agendados
+  const doSuj=DB.ex.filter((e,i)=>exameSujeito(e)==suj&&normDate(e['Data']||e.data||'')===t&&(e['Status']||'Agendado')==='Agendado');
+
+  const list=ge('startList');list.innerHTML='';
+  curStartExame=null;
+  ge('startCode-box').style.display='none';
+  ge('btnConfStart').disabled=true;
+
+  doSuj.forEach(e=>{
+    const i=DB.ex.indexOf(e);
+    const div=ce('div');
+    div.style.cssText='padding:10px 14px;border:1.5px solid var(--bd);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:all .14s;';
+    div.innerHTML=`<div style="font-family:var(--m);font-size:10px;color:var(--teal);">${e['Cod']||e.cod||'—'}</div>
+      <div style="font-size:14px;font-weight:600;color:var(--navy);">${e['Modalidade']||e.mod||'—'}</div>
+      <div style="font-size:11.5px;color:var(--tx3);">${e['Equipamento']||''} · ${itemHoraAgendada(e)||'—'}</div>`;
+    div.onclick=()=>{
+      list.querySelectorAll('div').forEach(d=>d.style.borderColor='var(--bd)');
+      div.style.borderColor='var(--teal)';
+      curStartExame={item:e,dbI:i};
+      ge('startCode-box').style.display='block';
+      ge('startCode').textContent=e['Cod']||e.cod||'(gerado ao confirmar)';
+      ge('startSub').textContent=new Date().toLocaleString('pt-BR');
+      ge('btnConfStart').disabled=false;
+    };
+    list.appendChild(div);
+    if(doSuj.length===1)div.click();
+  });
+
+  ovlOpen('ovlStart');
+}
+
+async function confirmStart(){
+  if(!curStartExame)return;
+  const {item,dbI}=curStartExame;
+  item['Status']='Em andamento';
+  const horaRealInicio=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  // Garantir sujeito
+  const nm=exameSujeito(item);
+  if(nm&&nm!=='—'&&!DB.suj.some(s=>(s['Nome']||'')==nm)){
+    DB.suj.push({'ID':'—','Nome':nm,'Tipo':exameAmostras(item)||'—','Projeto':exameProjeto(item),'Instituto':item['Instituto']||'PISA','PACS':examePACS(item),'Cadastro':new Date().toLocaleDateString('pt-BR'),'Origem':'Worklist'});
+  }
+  ovlClose('ovlStart');renderWLItems();
+  toast('✓ Exame iniciado! Código: '+(item['Cod']||item.cod||'—'));
+  await api('updateExame',{cod:item['Cod']||item.cod,solID:item['SolID'],status:'Em andamento',obs:'Iniciado em '+horaRealInicio});
+  await loadAll();
+}
+
+async function doneExame(dbI){
+  DB.ex[dbI]['Status']='Concluído';
+  DB.ex[dbI]['HoraFim']=new Date().toLocaleTimeString('pt-BR');
+  renderWLItems();toast('✓ Exame concluído.');
+  const item=DB.ex[dbI];
+  await api('updateExame',{cod:item['Cod']||item.cod,solID:item['SolID'],status:'Concluído',horaFim:item['HoraFim']});
+  await loadAll();
+}
+
+/* ── CANCELAR ── */
+function openCancel(cod){
+  curCancelCod=cod;ge('cancelMotivo').value='';ge('cancelDesc').value='';
+  ovlOpen('ovlCancel');
+}
+async function confirmCancel(){
+  const motivo=v('cancelMotivo');if(!motivo){toast('Selecione o motivo.','warn');return;}
+  const desc=v('cancelDesc');
+  const dbI=DB.ex.findIndex(e=>(e['Cod']||e.cod)===curCancelCod);
+  if(dbI>=0)DB.ex[dbI]['Status']='Cancelado';
+  ovlClose('ovlCancel');renderWLItems();toast('✓ Exame cancelado.');
+  await api('cancelar',{cod:curCancelCod,motivo:motivo+(desc?' — '+desc:''),usuario:curUser});
+}
+
+/* ── VINCULAR EVENTO ── */
+function openVinc(ev){
+  curVincEv=ev;
+  ge('vincInfo').innerHTML=`<strong>${ev.title}</strong><br><span style="font-family:var(--m);font-size:11px;color:var(--tx3);">${ev.date||''} · ${ev.start||''}–${ev.end||''}</span><br>${ev.desc?`<span style="font-size:12px;color:var(--tx2);">${ev.desc}</span>`:''}`;
+  populateDDs();ovlOpen('ovlVinc');
+}
+async function confirmVinc(){
+  const res=await api('vincularCal',{
+    calId:curVincEv.id,data:curVincEv.date,hora:curVincEv.start,
+    sujeito:v('vincSuj'),pacs:v('vincPACS'),modalidade:v('vincMod'),
+    equipamento:v('vincEquip'),pesquisador:v('vincPesq'),
+    projeto:v('vincProj'),instituto:selChip('cgVincInst')||'PISA',
+  });
+  if(!res.ok){toast(res.msg,'err');return;}
+  await loadAll();ovlClose('ovlVinc');await loadWL();renderCal();
+  toast('✓ Evento vinculado! Código: '+res.cod);
+}
+
+/* ── Q. SEGURANÇA ── */
+async function openQSeg(dbI){
+  curStartExame={item:DB.ex[dbI],dbI};sigDone=false;
+  qFile=null;qFileB64='';
+  const item=DB.ex[dbI];
+  const solId=String(item['SolID']||'');
+  const isCal=solId.startsWith('CAL-');
+
+  const hdrSuj=exameSujeito(item), hdrPacs=examePACS(item), hdrPesq=examePesq(item);
+  ge('qSegHdr').innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;">
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);margin-bottom:2px;">Sujeito</div><strong>${hdrSuj||'—'}</strong></div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);margin-bottom:2px;">PACS</div>${hdrPacs||'—'}</div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);margin-bottom:2px;">Modalidade</div>${firstVal(item,['Modalidade','mod'],'—')}</div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);margin-bottom:2px;">Pesquisador</div>${hdrPesq||'—'}</div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);margin-bottom:2px;">Q.Assinado</div>${item['QSegAssinado']==='Sim'?'<span class="sts sd">Sim</span>':'<span class="sts sw">Não</span>'}</div>
+  </div>`;
+
+  ge('sigNm').value='';ge('sigCR').value='';
+  ge('sigBox').className='sigbox';
+  ge('sigBox').innerHTML='<span style="font-size:20px">✍️</span><span>Clique para assinar digitalmente</span>';
+  ge('sigConf').style.display='none';ge('btnSign').disabled=true;
+
+  // O anexo impresso só aparece para exames importados/vinculados da Agenda.
+  ge('qAnexoSec').style.display=isCal?'block':'none';
+  ge('qfdrop').classList.remove('has');
+  ge('qfdrop').innerHTML='<input type="file" id="qfinput" accept=".pdf,.jpg,.jpeg,.png" onchange="onQFile(this)"><div style="font-size:22px;margin-bottom:5px;">📄</div><div style="font-weight:600;color:var(--tx2);font-size:13px;">Anexar questionário impresso</div>';
+  ge('qfnm').style.display='none';
+
+  let resps={};
+
+  // IMPORTANTE:
+  // Exames do Portal NÃO devem abrir questionário editável aqui.
+  // O pesquisador já respondeu no Portal. O Worklist só confere as respostas e assina.
+  if(!isCal){
+    try{
+      const r=await api('getQSeg',{cod:item['Cod']||item.cod,exameCod:item['Cod']||item.cod,solID:item['SolID'],nomeVol:hdrSuj,pacs:hdrPacs});
+      if(r&&r.ok&&r.data){resps=r.data.Respostas||r.data['Respostas']||{};}
+    }catch(e){resps={};}
+    if(typeof resps==='string'){try{resps=JSON.parse(resps);}catch(e){resps={};}}
+  }else{
+    resps=item.qSeg||{};
+    if(typeof resps==='string'){try{resps=JSON.parse(resps);}catch(e){resps={};}}
+  }
+
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const valOf=v=>{
+    if(v && typeof v==='object') return v.resposta||v.valor||v.value||v.answer||v.resp||'—';
+    return v===undefined||v===null||v===''?'—':v;
+  };
+  const getResp=(q)=>{
+    const clean=q.replace(/^\d+(\.\d+)?\.\s*/, '').trim();
+    if(Object.prototype.hasOwnProperty.call(resps,q)) return valOf(resps[q]);
+    if(Object.prototype.hasOwnProperty.call(resps,clean)) return valOf(resps[clean]);
+    const key=Object.keys(resps||{}).find(k=>norm(k)===norm(q)||norm(k)===norm(clean)||norm(k).includes(norm(clean))||norm(clean).includes(norm(k)));
+    return key ? valOf(resps[key]) : '—';
+  };
+
+  const renderResposta=(q)=>{
+    let r=String(getResp(q)).trim();
+    if(r==='Nao')r='Não';
+    const sim=/^sim$/i.test(r), nao=/^(não|nao)$/i.test(r);
+    const label = (r && r!=='—') ? r : 'Não respondido no Portal';
+    return `<div class="qi" style="${sim?'background:rgba(245,158,11,.05);':''}">
+      <div class="qtx" style="${sim?'font-weight:700;':''}">${q}</div>
+      <span style="font-family:var(--m);font-size:11px;padding:3px 12px;border-radius:6px;background:${sim?'rgba(245,158,11,.12)':nao?'rgba(16,185,129,.08)':'rgba(27,42,74,.06)'};color:${sim?'#92400E':nao?'#065F46':'var(--tx3)'};border:1px solid ${sim?'rgba(245,158,11,.22)':nao?'rgba(16,185,129,.18)':'var(--bd)'};">${label}</span>
+    </div>`;
+  };
+
+  if(isCal){
+    // Agenda: não existe resposta do Portal. Mantém formulário manual + anexo impresso.
+    ge('qSegBody').innerHTML='<div class="qblk"><div class="qh">Questões de Segurança PRÉ-EXAME — PISA v1.3</div>'+Q_SEG.map(q=>`
+      <div class="qi"><div class="qtx">${q}</div>
+        <div class="qbs"><button class="qb" onclick="qTog(this,\'sim\')">Sim</button><button class="qb" onclick="qTog(this,\'nao\')">Não</button></div>
+      </div>`).join('')+'</div>';
+  }else{
+    // Portal: somente visualização das respostas enviadas pelo pesquisador + assinatura do biomédico.
+    const contrKeys=Object.keys(resps||{}).some(k=>Q_CONTR.some(q=>norm(k)===norm(q)||norm(k)===norm(q.replace(/^\d+(\.\d+)?\.\s*/, '').trim())));
+    const showContraste=contrKeys||exameContraste(item);
+    ge('qSegBody').innerHTML=
+      '<div class="qblk"><div class="qh">Questões de Segurança PRÉ-EXAME — respondidas no Portal</div>'+Q_SEG.map(renderResposta).join('')+'</div>'+
+      (showContraste?'<div class="qblk mt"><div class="qh">Questões de Contraste — respondidas no Portal</div>'+Q_CONTR.map(renderResposta).join('')+'</div>':'');
+
+    if(!Object.keys(resps||{}).length){
+      toast('Não encontrei respostas salvas para esta solicitação. Confira a aba QSeguranca e o SolID do exame.', 'warn');
+    }
+  }
+  ovlOpen('ovlQSeg');
+}
+
+function onQFile(input){
+  const f=input.files[0];if(!f)return;
+  qFile=f;
+  ge('qfdrop').classList.add('has');
+  ge('qfdrop').innerHTML=`<div style="font-size:20px;margin-bottom:5px;">✅</div><div style="font-weight:600;color:var(--grd);font-size:13px;">${f.name}</div>`;
+  ge('qfnm').style.display='flex';ge('qfnm').textContent='📎 '+f.name;
+  const r=new FileReader();r.onload=e=>{qFileB64=e.target.result.split(',')[1];};r.readAsDataURL(f);
+}
+
+function doSign(){
+  const nm=ge('sigNm').value.trim();if(!nm){toast('Preencha seu nome.','warn');return;}
+  sigDone=true;const now=new Date().toLocaleString('pt-BR');
+  ge('sigBox').className='sigbox signed';
+  ge('sigBox').innerHTML=`<span style="font-size:18px">✅</span><div style="color:var(--grd);font-weight:600;font-size:13px;">Assinado por ${nm} em ${now}</div>`;
+  ge('sigConf').style.display='flex';ge('sigConf').textContent=`✅ ${nm}${ge('sigCR').value?' — CRBM: '+ge('sigCR').value:''} — ${now}`;
+  ge('btnSign').disabled=false;
+}
+
+async function saveQSeg(){
+  if(!sigDone||!curStartExame)return;
+  const item=curStartExame.item;
+  const isCal=String(item['SolID']||'').startsWith('CAL-');
+
+  let respostas=item.qSeg||{};
+  const qRows=Array.from(ge('qSegBody').querySelectorAll('.qi'));
+  const hasButtons=qRows.some(qi=>qi.querySelector('.qb'));
+  if(isCal || hasButtons){
+    respostas={};
+    qRows.forEach((qi,i)=>{
+      const sim=qi.querySelector('.qb.sim'), nao=qi.querySelector('.qb.nao');
+      respostas[Q_SEG[i]]=sim?'Sim':nao?'Não':'—';
+    });
+  }else{
+    try{
+      const r=await api('getQSeg',{cod:item['Cod']||item.cod,solID:item['SolID'],nomeVol:exameSujeito(item),pacs:examePACS(item)});
+      if(r&&r.ok&&r.data)respostas=r.data.Respostas||r.data['Respostas']||respostas;
+      if(typeof respostas==='string')respostas=JSON.parse(respostas);
+    }catch(e){}
+  }
+
+  item['QSegAssinado']='Sim';item['QSegAssinPor']=ge('sigNm').value.trim();
+  item['QSegAssinCRBM']=ge('sigCR').value.trim();item['QSegAssinEm']=new Date().toLocaleString('pt-BR');
+  let arquivoURL='';
+  if(isCal&&qFile&&qFileB64){const ur=await api('uploadArquivo',{base64:qFileB64,filename:qFile.name,mimeType:qFile.type});if(ur.ok)arquivoURL=ur.url;}
+  ovlClose('ovlQSeg');renderWLItems();toast('✓ Questionário assinado e registrado.');
+  await api('saveQSeg',{exameCod:item['Cod']||item.cod,solID:item['SolID'],nomeVol:exameSujeito(item),pacs:examePACS(item),respostas,
+    assinadoPor:item['QSegAssinPor'],assinadoCRBM:item['QSegAssinCRBM'],assinadoEm:item['QSegAssinEm'],arquivoAnexo:arquivoURL});
+}
+
+/* ── PÓS-EXAME ── */
+function buildPosQs(){
+  const bld=(el,pergs,withScale)=>{
+    if(!el)return;
+    el.innerHTML=pergs.map(q=>`<div class="qi">
+      <div class="qtx">${q}</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <div class="qbs"><button class="qb" onclick="qTog(this,'sim')">Sim</button><button class="qb" onclick="qTog(this,'nao')">Não</button></div>
+        ${withScale?`<div class="sc-row">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="sb2" onclick="scPick(this)">${n}</button>`).join('')}</div>`:''}
+      </div></div>`).join('');
+  };
+  bld(ge('posDesc'),Q_DESC,true);bld(ge('posSens'),Q_SENS,true);
+}
+
+function qTog(btn,val){btn.closest('.qbs').querySelectorAll('.qb').forEach(b=>b.classList.remove('sim','nao'));btn.classList.add(val);}
+function scPick(btn){btn.closest('.sc-row').querySelectorAll('.sb2').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+
+function openQPos(dbI){
+  curPosIdx=dbI;const item=DB.ex[dbI];
+  ge('posInf').innerHTML=`<strong>${item['Sujeito']||item.sujeito||'—'}</strong>${item['PACS']?' | PACS: '+item['PACS']:''} — ${item['Modalidade']||'—'} — ${item['Pesquisador']||'—'}`;
+  ovlOpen('ovlQPos');
+}
+
+async function saveQPos(){
+  ovlClose('ovlQPos');if(curPosIdx===null)return;
+  const item=DB.ex[curPosIdx];item['QPosOK']='Sim';
+  const respostas={};
+  [...Q_DESC,...Q_SENS].forEach((q,i)=>{
+    const el=i<Q_DESC.length?ge('posDesc').querySelectorAll('.qi')[i]:ge('posSens').querySelectorAll('.qi')[i-Q_DESC.length];
+    if(!el)return;
+    const sim=el.querySelector('.qb.sim'),nao=el.querySelector('.qb.nao'),sel=el.querySelector('.sb2.on');
+    respostas[q]={resp:sim?'Sim':nao?'Não':'—',escala:sel?sel.textContent:'—'};
+  });
+  toast('✓ Avaliação pós-exame salva.');
+  await api('saveQPos',{exameCod:item['Cod']||item.cod,respostas,tempoEquip:v('posTeq'),
+    posicionamento:selChip('cgPos'),parte:mulChip('cgPt'),
+    segIni:v('posSeI'),segFim:v('posSef'),descIni:v('posDi'),descFim:v('posDf'),obs:v('posObs')});
+}
+
+/* ── AGENDA (CALENDÁRIO) ── */
+async function renderCal(){
+  await loadAll();
+  const r=await api('getCalendar',{date:localDateISO(calDate),view:calView});
+  const gcalEvs=r.ok?(r.events||[]):[];
+  const dbEvs=DB.ex.filter(e=>e['Data']||e.data).map(e=>({
+    id:e['Cod']||e.cod||'',
+    title:`[PISA] ${firstVal(e,['Modalidade','mod'],'')} — ${exameSujeito(e)}`,
+    date:normDate(e['Data']||e.data||''),
+    start:itemHoraAgendada(e),
+    _src:'pisa',_inst:e['Instituto']||'PISA',
+  }));
+  const all=[...gcalEvs.map(e=>({...e,_src:'gcal'})),...dbEvs];
+  if(ge('calTotal')) ge('calTotal').textContent=all.length;
+  if(ge('calGoogle')) ge('calGoogle').textContent=gcalEvs.length;
+  if(ge('calPisa')) ge('calPisa').textContent=dbEvs.length;
+
+  if(calView==='month'){
+    ge('calTitle').textContent=calDate.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+    renderCalMonth(all);
+  } else if(calView==='week'){
+    const dow=calDate.getDay();
+    const mon=new Date(calDate);mon.setDate(calDate.getDate()-dow);
+    const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+    ge('calTitle').textContent=mon.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' – '+sun.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+    renderCalWeek(all,mon);
+  } else {
+    ge('calTitle').textContent=calDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    renderCalDay(all);
+  }
+}
+
+function renderCalMonth(evs){
+  const y=calDate.getFullYear(),m=calDate.getMonth();
+  const firstDay=new Date(y,m,1).getDay();
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const todayStr=today();
+  let html='<div class="cal-month-grid">';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>html+=`<div class="cal-dow">${d}</div>`);
+  for(let i=0;i<firstDay;i++)html+=`<div class="cal-cell other"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday=ds===todayStr;
+    const dayEvs=evs.filter(e=>e.date===ds);
+    html+=`<div class="cal-cell ${isToday?'today':''}">
+      <div class="cal-day-n">${d}</div>
+      ${dayEvs.slice(0,3).map(e=>`<div class="cal-ev ${e._src==='gcal'?'gcal':e._inst==='INRAD'?'inrad':'pisa'}" title="${e.title}">${e.start?e.start+' ':''} ${e.title}</div>`).join('')}
+      ${dayEvs.length>3?`<div style="font-size:9px;color:var(--tx3);">+${dayEvs.length-3} mais</div>`:''}
+    </div>`;
+  }
+  html+='</div>';ge('calGrid').innerHTML=html;
+}
+
+function renderCalDay(evs){
+  const ds=localDateISO(calDate);
+  const dayEvs=evs.filter(e=>e.date===ds).sort((a,b)=>(a.start||'')>(b.start||'')?1:-1);
+  let html='<div class="card"><div style="min-height:260px;">';
+  if(!dayEvs.length)html+='<div style="text-align:center;padding:40px;color:var(--tx3);">Sem eventos para este dia.</div>';
+  else html+=dayEvs.map(e=>`<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);">
+    <div style="font-family:var(--m);font-size:12px;min-width:90px;color:var(--tx3);">${e.start||'—'}${e.end?' – '+e.end:''}</div>
+    <div style="flex:1;">
+      <div style="font-weight:600;font-size:13.5px;color:var(--navy);">${e.title}</div>
+      ${e.desc?`<div style="font-size:12px;color:var(--tx2);margin-top:2px;">${e.desc}</div>`:''}
+      ${e._src==='gcal'?`<button class="btn bo btn-xs" style="margin-top:6px;" onclick='openVinc(${JSON.stringify(e).replace(/'/g,"&#39;")})'>🔗 Vincular ao Sistema</button>`:''}
+    </div>
+  </div>`).join('');
+  html+='</div></div>';ge('calGrid').innerHTML=html;
+}
+
+function renderCalWeek(evs,monday){
+  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const dates=[];for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);dates.push(d);}
+  const todayStr=today();
+  let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">';
+  dates.forEach(d=>{
+    const ds=localDateISO(d);
+    const dayEvs=evs.filter(e=>e.date===ds);
+    const isToday=ds===todayStr;
+    html+=`<div style="background:${isToday?'rgba(45,191,173,.05)':''};border:1px solid var(--bd);border-radius:8px;padding:8px;min-height:180px;">
+      <div style="font-family:var(--m);font-size:10px;color:var(--tx3);margin-bottom:6px;">${days[d.getDay()]} ${d.getDate()}</div>
+      ${dayEvs.map(e=>`<div class="cal-ev ${e._src==='gcal'?'gcal':e._inst==='INRAD'?'inrad':'pisa'}" style="margin-bottom:4px;" title="${e.title}">${e.start||''} ${e.title}</div>`).join('')}
+    </div>`;
+  });
+  html+='</div>';ge('calGrid').innerHTML=html;
+}
+
+function calNav(dir){
+  if(calView==='day')calDate.setDate(calDate.getDate()+dir);
+  else if(calView==='week')calDate.setDate(calDate.getDate()+dir*7);
+  else calDate.setMonth(calDate.getMonth()+dir);
+  renderCal();
+}
+function calToday(){calDate=new Date();renderCal();}
+function calSetView(vw,btn){calView=vw;qsa('.cal-vbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderCal();}
+
+/* ── AGENDAR (múltiplos slots) ── */
+function openAgdModal(solIdx){
+  curAgdSol=DB.sol[solIdx];agdSlots=[];
+  const s=curAgdSol;
+  ge('agdInfo').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);">Solicitação</div><strong>${s['ID']||''}</strong></div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);">Pesquisador</div>${s['Pesquisador']||''}</div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);">Sujeito</div>${s['Sujeito']||''}</div>
+    <div><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);">PACS</div>${s['PACS']||'—'}</div>
+    <div style="grid-column:1/-1;"><div style="font-family:var(--m);font-size:9px;text-transform:uppercase;color:var(--tx3);">Modalidades</div>${s['Modalidades']||''}</div>
+  </div>`;
+  ge('agdSlots').innerHTML='';
+  addAgdSlot();
+  ovlOpen('ovlAgd');
+}
+
+function addAgdSlot(){
+  const div=ce('div');
+  const idx=ge('agdSlots').children.length;
+  div.style.cssText='border:1.5px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:9px;background:var(--sf2);';
+  div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div style="font-weight:600;font-size:13px;color:var(--navy);">Agendamento ${idx+1}</div>${idx>0?`<button class="btn br btn-xs" onclick="this.closest('.agd-slot').remove()">✕</button>`:''}</div>
+    <div class="fr c2">
+      <div class="fg"><label class="fl">Modalidade</label><select class="fs agd-mod"><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>Ultrassom (US)</option><option>Virtangio</option><option>Medicina Nuclear</option></select></div>
+      <div class="fg"><label class="fl">Equipamento</label><select class="fs agd-equip"><option value="">Selecione</option>${DB.equip.map(eq=>`<option value="${eq['Nome']||''}">${eq['Nome']||''} (${eq['Instituto']||'PISA'})</option>`).join('')}</select></div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label class="fl">Data *</label><input class="fi agd-date" type="date"></div>
+      <div class="fg"><label class="fl">Horário *</label><input class="fi agd-hora" type="time" value="08:00"></div>
+    </div>
+    <div class="fg"><label class="fl">Instituto</label><div class="cg agd-inst"><div class="chip ${curInst==='PISA'?'sel':''}" onclick="schipGrp(this,'PISA')">PISA/LIM44</div><div class="chip ${curInst==='INRAD'?'sel':''}" onclick="schipGrp(this,'INRAD')">INRAD</div></div></div>`;
+  div.classList.add('agd-slot');
+  ge('agdSlots').appendChild(div);
+}
+
+function schipGrp(el,val){el.closest('.cg').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+
+async function confirmAgd(){
+  const slots=ge('agdSlots').querySelectorAll('.agd-slot');
+  const agendamentos=[];let valid=true;
+  slots.forEach(sl=>{
+    const mod=sl.querySelector('.agd-mod').value;
+    const equip=sl.querySelector('.agd-equip').value;
+    const date=sl.querySelector('.agd-date').value;
+    const hora=sl.querySelector('.agd-hora').value;
+    const inst=sl.querySelector('.chip.sel')?.textContent?.includes('INRAD')?'INRAD':'PISA';
+    if(!date||!hora){valid=false;return;}
+    agendamentos.push({modalidade:mod,equipamento:equip,data:date,hora,instituto:inst});
+  });
+  if(!valid){toast('Preencha data e horário em todos os agendamentos.','warn');return;}
+  const res=await api('agendar',{sol:curAgdSol,agendamentos});
+  if(!res.ok){toast(res.msg||'Erro ao agendar.','err');return;}
+  if(curAgdSol)curAgdSol['Status']='Agendado';
+  await loadAll();ovlClose('ovlAgd');
+  if(agendamentos[0] && agendamentos[0].data){ calDate=new Date(agendamentos[0].data+'T00:00:00'); wlSelectedDate=agendamentos[0].data; }
+  renderSol();renderCal();await loadWL();
+  toast('✓ Agendado! Códigos: '+(res.codigos||[]).join(', '));
+}
+
+/* ── SOLICITAÇÕES ── */
+function renderSol(){
+  const pend=DB.sol.filter(s=>(s['Status']||'Pendente')==='Pendente').length;
+  ge('solPC').textContent=pend+' pendentes';
+  const tb=ge('tbSol');
+  if(!DB.sol.length){tb.innerHTML='<tr class="tr-e"><td colspan="11">Nenhuma solicitação.</td></tr>';return;}
+  tb.innerHTML=DB.sol.map((s,i)=>{
+    const st=s['Status']||'Pendente';
+    const inst=(s['Instituto']||'PISA').toString().trim().toUpperCase();
+    const isInrad=inst==='INRAD';
+    const actions=[];
+    if(st==='Pendente') actions.push(`<button class="btn bt btn-xs" onclick="openAgdModal(${i})">📅 Agendar</button>`);
+    if(isInrad) actions.push(`<button class="btn bp btn-xs" onclick="expINRADSol(${i})">⬇ CSV INRAD</button>`);
+    return `<tr>
+      <td style="font-family:var(--m);font-size:10px;color:var(--td);">${s['ID']||''}</td>
+      <td style="font-family:var(--m);font-size:11px;">${s['Data']||''}</td>
+      <td>${s['Pesquisador']||''}</td>
+      <td>${s['Sujeito']||''}</td>
+      <td style="font-family:var(--m);font-size:10.5px;">${s['PACS']||'—'}</td>
+      <td style="font-size:12px;">${s['Modalidades']||''}</td>
+      <td><span class="pill ${isInrad?'p-p':'p-t'}">${s['Instituto']||'PISA'}</span></td>
+      <td style="font-size:12px;">${s['Projeto']||'—'}</td>
+      <td style="font-family:var(--m);font-size:11px;">${s['DataPref']||'—'}</td>
+      <td><span class="sts ${st==='Pendente'?'sw':st==='Agendado'?'ss2':st==='Cancelado'?'sc2':'sd'}">${st}</span></td>
+      <td><div class="fc">${actions.join('')}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── SUJEITOS ── */
+function openSujModal(id){
+  ge('sujMttl').textContent=id?'✏️ Editar Sujeito':'👥 Novo Sujeito';
+  ge('sujEditId').value=id||'';
+  if(!id){['sjNm','sjPACS','sjNs','sjPe','sjAl','sjEsp','sjObs'].forEach(i=>ge(i).value='');ge('sjSx').value='';}
+  populateDDs();ovlOpen('ovlSuj');
+}
+async function saveSuj(){
+  const nm=ge('sjNm').value.trim();if(!nm){toast('Preencha o nome.','warn');return;}
+  const id=ge('sujEditId').value;
+  const data={nome:nm,tipo:selChip('cgSjTp')||'—',projeto:v('sjPj'),instituto:v('sjInst'),nasc:v('sjNs'),sexo:v('sjSx'),peso:v('sjPe'),altura:v('sjAl'),pacs:v('sjPACS'),especie:v('sjEsp'),obs:v('sjObs')};
+  const res=await api(id?'editSuj':'novoSuj',id?{id,fields:{Nome:nm,...data}}:data);
+  if(!res.ok){toast(res.msg,'err');return;}
+  toast('⏳ Salvando...');
+  await new Promise(r=>setTimeout(r,1500));
+  await loadAll();
+  ovlClose('ovlSuj');renderSuj();
+  toast(`✓ Sujeito "${nm}" ${id?'atualizado':'cadastrado'}.`);
+}
+function renderSuj(){
+  ge('sujC').textContent=DB.suj.length+' sujeitos';
+  const tb=ge('tbSuj');
+  if(!DB.suj.length){tb.innerHTML='<tr class="tr-e"><td colspan="12">Nenhum sujeito.</td></tr>';return;}
+  tb.innerHTML=DB.suj.map(s=>{
+    const nm=s['Nome']||s.nome||'';
+    const exs=DB.ex.filter(e=>(e['Sujeito']||'')==nm).length;
+    return `<tr>
+      <td style="font-family:var(--m);font-size:10px;color:var(--td);">${s['ID']||'—'}</td>
+      <td><strong>${nm}</strong></td>
+      <td style="font-size:12px;">${s['Tipo']||'—'}</td>
+      <td style="font-size:12px;">${s['Projeto']||'—'}</td>
+      <td><span class="pill ${(s['Instituto']||'PISA')==='INRAD'?'p-p':'p-t'}">${s['Instituto']||'PISA'}</span></td>
+      <td style="font-family:var(--m);font-size:10.5px;">${s['PACS']||'—'}</td>
+      <td style="font-family:var(--m);font-size:11px;">${s['Nasc']||s.nasc||'—'}</td>
+      <td>${s['Sexo']||s.sexo||'—'}</td>
+      <td>${(s['Peso']||s.peso)?((s['Peso']||s.peso)+'kg'):'—'}</td>
+      <td style="font-family:var(--m);">${exs}</td>
+      <td style="font-size:11px;color:var(--tx3);">${s['Origem']||'—'}</td>
+      <td><button class="btn bo btn-xs" onclick="openSujModal('${s['ID']||''}')">✏️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── EXAMES ── */
+function renderEx(){
+  ge('exC').textContent=DB.ex.length+' exames';
+  const tb=ge('tbEx');
+  if(!DB.ex.length){tb.innerHTML='<tr class="tr-e"><td colspan="14">Nenhum exame.</td></tr>';return;}
+  tb.innerHTML=DB.ex.map(e=>{
+    const st=e['Status']||'Agendado';
+    return `<tr>
+      <td style="font-family:var(--m);font-size:10px;color:var(--td);">${e['Cod']||e.cod||'—'}</td>
+      <td style="font-family:var(--m);font-size:11px;">${e['Data']||''}</td>
+      <td style="font-family:var(--m);font-size:11px;">${e['HoraIni']||''}</td>
+      <td style="font-family:var(--m);font-size:11px;">${e['HoraFim']||'—'}</td>
+      <td><strong>${e['Sujeito']||'—'}</strong></td>
+      <td style="font-family:var(--m);font-size:10.5px;">${e['PACS']||'—'}</td>
+      <td style="font-size:12px;">${e['Equipamento']||'—'}</td>
+      <td style="font-size:12px;">${e['Modalidade']||'—'}</td>
+      <td style="font-size:12px;">${e['Pesquisador']||'—'}</td>
+      <td><span class="pill ${(e['Instituto']||'PISA')==='INRAD'?'p-p':'p-t'}">${e['Instituto']||'PISA'}</span></td>
+      <td style="font-size:12px;">${e['Projeto']||'—'}</td>
+      <td><span class="sts ${st==='Agendado'?'ss2':st==='Em andamento'?'sr':st==='Concluído'?'sd':'sc2'}">${st}</span></td>
+      <td>${e['QSegAssinado']==='Sim'?'<span style="color:var(--grd);">✅</span>':'—'}</td>
+      <td>${e['QPosOK']==='Sim'?'<span style="color:var(--grd);">✅</span>':'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── PROJETOS (accordion) ── */
+function openProjModal(id){
+  ge('projMttl').textContent=id?'✏️ Editar Projeto':'📁 Novo Projeto';
+  ge('projEditId').value=id||'';
+  ge('pjModSlots').innerHTML='';
+  if(!id){['pjNm','pjCd','pjPI','pjPIe','pjGr','pjOr','pjIn','pjFm','pjDs'].forEach(i=>ge(i).value='');}
+  addPjMod();ovlOpen('ovlProj');
+}
+
+function addPjMod(){
+  const div=ce('div');
+  div.style.cssText='border:1.5px solid var(--bd);border-radius:8px;padding:11px;margin-bottom:8px;background:var(--sf2);';
+  div.innerHTML=`<div class="fr c3">
+    <div class="fg"><label class="fl">Modalidade</label><select class="fs pjm-mod"><option>RM 7T</option><option>TC</option><option>RM Clínica</option><option>RM 3T</option><option>RX</option><option>US</option><option>Virtangio</option><option>Med. Nuclear</option></select></div>
+    <div class="fg"><label class="fl">Nº de Exames</label><input class="fi pjm-num" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Custo/Exame (R$)</label><input class="fi pjm-custo" type="number" placeholder="0"></div>
+  </div>
+  <button class="btn br btn-xs" onclick="this.closest('div').remove()">✕</button>`;
+  ge('pjModSlots').appendChild(div);
+}
+
+async function saveProj(){
+  const nm=ge('pjNm').value.trim();if(!nm){toast('Preencha o nome.','warn');return;}
+  const id=ge('projEditId').value;
+  const slots=ge('pjModSlots').querySelectorAll('div[style]');
+  const modalidades=[],numExames={},custos={};
+  slots.forEach(sl=>{
+    const mod=sl.querySelector('.pjm-mod')?.value;
+    const num=parseFloat(sl.querySelector('.pjm-num')?.value)||0;
+    const custo=parseFloat(sl.querySelector('.pjm-custo')?.value)||0;
+    if(mod){modalidades.push(mod);numExames[mod]=num;custos[mod]=custo;}
+  });
+  const data={nome:nm,codigo:v('pjCd'),pi:v('pjPI'),emailPI:v('pjPIe'),instituto:v('pjInst'),financiamento:v('pjFin'),grant:v('pjGr'),orcamentoTotal:parseFloat(v('pjOr'))||0,modalidades,numExamesPorModalidade:numExames,custoPorModalidade:custos,amostras:mulChip('cgPjSj'),inicio:v('pjIn'),fim:v('pjFm'),descricao:v('pjDs')};
+  const res=await api(id?'editProj':'novoProj',id?{id,fields:data}:data);
+  if(!res.ok){toast(res.msg,'err');return;}
+  toast('⏳ Salvando...');
+  await new Promise(r=>setTimeout(r,1500));
+  await loadAll();
+  ovlClose('ovlProj');renderProj();renderFin();populateDDs();
+  toast(`✓ Projeto "${nm}" ${id?'atualizado':'cadastrado'}.`);
+}
+
+async function delProj(id){
+  if(!confirm('Inativar este projeto?'))return;
+  const res=await api('delProj',{id});if(!res.ok){toast(res.msg,'err');return;}
+  await loadAll();renderProj();toast('✓ Projeto inativado.');
+}
+
+function renderProj(){
+  ge('projC').textContent=DB.proj.filter(p=>(p['Status']||'Ativo')==='Ativo').length+' projetos';
+  const el=ge('projAcc');
+  if(!DB.proj.length){el.innerHTML='<div style="text-align:center;padding:40px;color:var(--tx3);">📁 Nenhum projeto. Clique em "+ Novo Projeto".</div>';return;}
+  el.innerHTML=DB.proj.map(p=>{
+    const nm=p['Nome']||p.nome||'';
+    const orc=parseFloat(p['OrcamentoTotal']||p.orcamento)||0;
+    const inst=p['Instituto']||'PISA';
+    const fin=p['Financiamento']||p.financiamento||'—';
+    const status=p['Status']||'Ativo';
+    const id=p['ID']||p.id||'';
+    const exs=DB.ex.filter(e=>(e['Projeto']||'')==nm&&['Em andamento','Concluído'].includes(e['Status']||'')).length;
+    let modInfo='';
+    try{const mods=JSON.parse(p['Modalidades']||'[]');const nums=JSON.parse(p['NumExamesPorModalidade']||'{}');const custs=JSON.parse(p['CustoPorModalidade']||'{}');
+      modInfo=mods.map(m=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--bd);font-size:12px;"><span><strong>${m}</strong></span><span style="color:var(--tx2);">${nums[m]||0} exames · R$ ${(custs[m]||0).toLocaleString('pt-BR')}/exame</span></div>`).join('');
+    }catch(e){}
+    return `<div class="proj-card">
+      <div class="proj-hdr" onclick="togProj(this)">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);">${nm}</div>
+          <div style="font-size:11.5px;color:var(--tx3);margin-top:2px;">PI: ${p['PI']||p.pi||'—'} · ${fin} · <span class="pill ${inst==='INRAD'?'p-p':'p-t'}">${inst}</span></div>
+        </div>
+        <div class="fc"><span class="sts ${status==='Ativo'?'sd':'sc2'}">${status}</span><span class="proj-chev">▶</span></div>
+      </div>
+      <div class="proj-body">
+        <div class="fr c3 mt" style="margin-top:12px;">
+          <div><div class="sl">Orçamento</div><div style="font-family:var(--m);font-size:14px;color:var(--grd);">R$ ${orc.toLocaleString('pt-BR')}</div></div>
+          <div><div class="sl">Exames Concl.</div><div style="font-family:var(--m);font-size:14px;color:var(--navy);">${exs}</div></div>
+          <div><div class="sl">Período</div><div style="font-size:12px;color:var(--tx2);">${p['Inicio']||p.inicio||'—'} → ${p['Fim']||p.fim||'—'}</div></div>
+        </div>
+        ${modInfo?`<div style="margin-top:12px;"><div style="font-family:var(--m);font-size:9.5px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Modalidades</div>${modInfo}</div>`:''}
+        ${p['Descricao']||p.descricao?`<div style="margin-top:10px;font-size:12.5px;color:var(--tx2);">${p['Descricao']||p.descricao}</div>`:''}
+        <div class="fc mt" style="margin-top:12px;">
+          <button class="btn bo btn-sm" onclick="openProjModal('${id}')">✏️ Editar</button>
+          <button class="btn br btn-sm" onclick="delProj('${id}')">🗑 Inativar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togProj(hdr){
+  const body=hdr.nextElementSibling;const ch=hdr.querySelector('.proj-chev');
+  body.classList.toggle('open');ch.style.transform=body.classList.contains('open')?'rotate(90deg)':'';
+}
+
+/* ── FINANCEIRO ── */
+function renderFin(){
+  const totOr=DB.proj.reduce((a,p)=>a+(parseFloat(p['OrcamentoTotal']||0)),0);
+  let totCu=0;
+  DB.proj.forEach(p=>{
+    const nm=p['Nome']||'';
+    const exs=DB.ex.filter(e=>(e['Projeto']||'')==nm&&['Em andamento','Concluído'].includes(e['Status']||''));
+    try{const custs=JSON.parse(p['CustoPorModalidade']||'{}');exs.forEach(e=>{totCu+=(custs[e['Modalidade']||'']||0);});}catch(e){}
+  });
+  ge('finOr').textContent='R$ '+totOr.toLocaleString('pt-BR');
+  ge('finCu').textContent='R$ '+totCu.toLocaleString('pt-BR');
+  ge('finSa').textContent='R$ '+(totOr-totCu).toLocaleString('pt-BR');
+  const tb=ge('tbFin');
+  if(!DB.proj.length){tb.innerHTML='<tr class="tr-e"><td colspan="12">Nenhum projeto.</td></tr>';return;}
+  tb.innerHTML=DB.proj.map(p=>{
+    const nm=p['Nome']||'';
+    const orc=parseFloat(p['OrcamentoTotal']||0);
+    let cu=0;
+    const exs=DB.ex.filter(e=>(e['Projeto']||'')==nm&&['Em andamento','Concluído'].includes(e['Status']||''));
+    try{const custs=JSON.parse(p['CustoPorModalidade']||'{}');exs.forEach(e=>{cu+=(custs[e['Modalidade']||'']||0);});}catch(e){}
+    const sa=orc-cu;
+    const pctRaw=orc>0?Math.min(100,(cu/orc*100)):0;
+    const pctBar=pctRaw>0&&pctRaw<1?1:pctRaw;
+    const pctTxt=pctRaw===0?'0%':(pctRaw<1?pctRaw.toFixed(2).replace('.',',')+'%':pctRaw.toFixed(1).replace('.',',')+'%');
+    const pc=pctRaw>=90?'var(--re)':pctRaw>=70?'var(--ye)':'var(--teal)';
+    return `<tr>
+      <td><strong>${nm}</strong></td>
+      <td>${p['Financiamento']||'—'}</td>
+      <td style="font-family:var(--m);font-size:11px;">${p['Grant']||p.grant||'—'}</td>
+      <td>${p['PI']||p.pi||'—'}</td>
+      <td><span class="pill ${(p['Instituto']||'PISA')==='INRAD'?'p-p':'p-t'}">${p['Instituto']||'PISA'}</span></td>
+      <td style="font-family:var(--m);">R$ ${orc.toLocaleString('pt-BR')}</td>
+      <td style="font-family:var(--m);">${exs.length}</td>
+      <td style="font-family:var(--m);color:var(--yed);">R$ ${cu.toLocaleString('pt-BR')}</td>
+      <td style="font-family:var(--m);color:${sa>=0?'var(--grd)':'var(--red)'};">R$ ${sa.toLocaleString('pt-BR')}</td>
+      <td><div style="display:flex;align-items:center;gap:5px;"><div class="pb" style="width:60px;margin:0;"><div class="pbr" style="width:${pctBar}%;background:${pc};"></div></div><span style="font-family:var(--m);font-size:10.5px;">${pctTxt}</span></div></td>
+      <td style="font-family:var(--m);font-size:11px;">${p['Inicio']||p.inicio||'—'}</td>
+      <td style="font-family:var(--m);font-size:11px;">${p['Fim']||p.fim||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── EQUIPAMENTOS ── */
+function openEquipModal(id){
+  ge('equipMttl').textContent=id?'✏️ Editar Equipamento':'🧲 Novo Equipamento';
+  ge('equipEditId').value=id||'';
+  if(!id){['eqNm','eqLocal','eqMantLast','eqMantNext','eqResp','eqObs'].forEach(i=>ge(i).value='');}
+  ovlOpen('ovlEquip');
+}
+async function saveEquip(){
+  const nm=ge('eqNm').value.trim();if(!nm){toast('Preencha o nome.','warn');return;}
+  const id=ge('equipEditId').value;
+  const data={nome:nm,modalidade:v('eqMod'),instituto:v('eqInst'),local:v('eqLocal'),obs:v('eqObs'),ultimaManutencao:v('eqMantLast'),proxManutencao:v('eqMantNext'),responsavel:v('eqResp')};
+  const res=await api(id?'editEquip':'novoEquip',id?{id,fields:data}:data);
+  if(!res.ok){toast(res.msg,'err');return;}
+  // Aguarda 1.5s para o Google Sheets confirmar a escrita antes de recarregar
+  toast('⏳ Salvando...');
+  await new Promise(r=>setTimeout(r,1500));
+  await loadAll();
+  ovlClose('ovlEquip');
+  renderEquip();
+  buildWLFilters();
+  populateDDs();
+  toast(`✓ Equipamento "${nm}" ${id?'atualizado':'cadastrado'}.`);
+}
+
+function openEqStatusModal(id,nome){
+  curEqStatusId=id;
+  ge('eqStatusInfo').innerHTML=`<strong>${nome}</strong> <span style="font-family:var(--m);font-size:11px;color:var(--tx3);">(${id})</span>`;
+  ge('eqStatusDesc').value='';ge('eqSigNm').value='';ge('eqSigCRBM').value='';
+  qsa('#cgEqStatus .chip').forEach(c=>c.classList.remove('sel'));
+  ovlOpen('ovlEqStatus');
+}
+async function confirmEqStatus(){
+  const st=selChip('cgEqStatus');if(!st){toast('Selecione o status.','warn');return;}
+  const desc=ge('eqStatusDesc').value.trim();const nm=ge('eqSigNm').value.trim();
+  if(!nm){toast('Preencha seu nome.','warn');return;}
+  const stClean=st.replace(/[✅⚠️🔴🔧]\s*/,'');
+  if(stClean!=='Operacional'&&!desc){toast('Descreva o problema.','warn');return;}
+  const eq=DB.equip.find(e=>e['ID']===curEqStatusId);
+  const res=await api('updateStatus',{id:curEqStatusId,nomeEquip:eq?eq['Nome']:'',status:stClean,descricao:desc,usuario:curNome||curUser,crbm:ge('eqSigCRBM').value});
+  if(!res.ok){toast(res.msg,'err');return;}
+  if(eq){eq['Status']=stClean;eq['Obs']=desc;}
+  ovlClose('ovlEqStatus');renderEquip();toast('✓ Status registrado com assinatura eletrônica.');
+}
+
+async function openEqLog(id,nome){
+  curEqLogId=id;ge('eqLogName').textContent=nome;
+  ge('eqLogBody').innerHTML='<tr class="tr-e"><td colspan="6">Carregando...</td></tr>';
+  ovlOpen('ovlEqLog');
+  const res=await api('getEquipLog',{id});
+  if(!res.ok||!res.data.length){ge('eqLogBody').innerHTML='<tr class="tr-e"><td colspan="6">Nenhum registro.</td></tr>';return;}
+  ge('eqLogBody').innerHTML=res.data.map(r=>`<tr>
+    <td style="font-family:var(--m);font-size:11px;">${r['DataHora']||''}</td>
+    <td>${r['StatusAnterior']||'—'}</td>
+    <td><strong>${r['StatusNovo']||'—'}</strong></td>
+    <td style="font-size:12px;">${r['Descricao']||'—'}</td>
+    <td>${r['Usuario']||'—'}</td>
+    <td style="font-size:11px;color:var(--tx2);">${r['Assinatura']||'—'}</td>
+  </tr>`).join('');
+}
+
+function expEqLog(){toast('⬇ Exporte o log via planilha Google Sheets — aba EquipLog.');}
+
+function renderEquip(){
+  ge('equipC').textContent=DB.equip.length+' equipamentos';
+  const el=ge('equipGrid');
+  if(!DB.equip.length){el.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--tx3);">Nenhum equipamento. Clique em "+ Novo Equipamento".</div>';return;}
+  const mes=new Date().toISOString().slice(0,7);
+  el.innerHTML=DB.equip.filter(eq=>{
+    // Filtra linhas vazias que possam vir da planilha
+    return (eq['Nome']||eq.nome||'').trim() !== '';
+  }).map(eq=>{
+    const nm=(eq['Nome']||eq.nome||'').trim();
+    const id=(eq['ID']||eq.id||'').trim();
+    const status=(eq['Status']||eq.status||'Operacional').trim()||'Operacional';
+    const bcolor=status==='Operacional'?'var(--gr)':status.includes('Falhas')?'var(--ye)':'var(--re)';
+    const exMes=DB.ex.filter(e=>(e['Equipamento']||'')==nm&&(e['Data']||'').startsWith(mes)).length;
+    return `<div class="eq-card" style="border-left:3px solid ${bcolor};">
+      <div class="fb">
+        <div><div style="font-size:15px;font-weight:800;color:var(--navy);">${nm}</div>
+          <div style="font-size:12px;color:var(--tx3);margin-top:2px;">${eq['Modalidade']||'—'} · ${eq['Instituto']||'PISA'} · ${eq['Local']||'—'}</div>
+        </div>
+        <span class="pill ${status==='Operacional'?'p-g':status.includes('Falhas')?'p-y':'p-r'}">${status}</span>
+      </div>
+      ${eq['Obs']?`<div style="font-size:12px;color:var(--red);margin:8px 0;padding:5px 9px;background:rgba(239,68,68,.05);border-radius:6px;">⚠️ ${eq['Obs']}</div>`:''}
+      <div class="fr c2 mb" style="margin-top:10px;margin-bottom:10px;">
+        <div><div class="sl">Exames/mês</div><div style="font-family:var(--m);font-size:17px;color:var(--teal);">${exMes}</div></div>
+        <div><div class="sl">Próx. Manutenção</div><div style="font-family:var(--m);font-size:13px;color:var(--navy);">${eq['ProxManutencao']||'—'}</div></div>
+      </div>
+      <div class="fc">
+        <button class="btn bo btn-xs" onclick="openEquipModal('${id}')">✏️ Editar</button>
+        <button class="btn by btn-xs" onclick="openEqStatusModal('${id}','${nm}')">⚡ Status</button>
+        <button class="btn bp btn-xs" onclick="openEqLog('${id}','${nm}')">📋 Histórico</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── ACADÊMICO ── */
+async function buscarDOI(){
+  const doi=ge('artDOI').value.trim();if(!doi){toast('Insira o DOI.','warn');return;}
+  toast('🔍 Buscando...');
+  const res=await api('buscarDOI',{doi});
+  if(!res.ok){toast(res.msg||'DOI não encontrado.','warn');return;}
+  ge('artTit').value=res.titulo||'';ge('artAut').value=res.autores||'';
+  ge('artAno2').value=res.ano||'';ge('artRev').value=res.revista||'';
+  ge('artVan').value=res.vancouver||'';ge('artURL').value=res.url||'';
+  ge('doiRes').style.display='flex';ge('doiRes').textContent='✅ '+res.titulo;
+  toast('✓ Dados preenchidos automaticamente.');
+}
+async function saveArtigo(){
+  const tit=ge('artTit').value.trim();if(!tit){toast('Preencha o título.','warn');return;}
+  const res=await api('novoArtigo',{doi:v('artDOI'),titulo:tit,autores:v('artAut'),ano:v('artAno2'),revista:v('artRev'),vancouver:v('artVan'),url:v('artURL')});
+  if(!res.ok){toast(res.msg,'err');return;}
+  DB.artigos.push({ID:res.id,DOI:v('artDOI'),Titulo:tit,Autores:v('artAut'),Ano:v('artAno2'),Revista:v('artRev'),Vancouver:v('artVan'),URL:v('artURL')});
+  ovlClose('ovlArt');renderAcad();toast('✓ Artigo cadastrado.');
+}
+async function delArtigo(id){
+  if(!confirm('Remover este artigo?'))return;
+  await api('delArtigo',{id});DB.artigos=DB.artigos.filter(a=>(a['ID']||a.id)!==id);renderAcad();toast('✓ Removido.');
+}
+function downloadVan(id){
+  const art=DB.artigos.find(a=>(a['ID']||a.id)===id);if(!art)return;
+  const b=new Blob([art['Vancouver']||art.vancouver||''],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download='vancouver.txt';a.click();URL.revokeObjectURL(url);
+}
+function renderAcad(){
+  const anoAt=new Date().getFullYear();
+  const artsAno=DB.artigos.filter(a=>String(a['Ano']||a.ano||'')==String(anoAt));
+  const autU=new Set(DB.artigos.flatMap(a=>(a['Autores']||'').split(',').map(s=>s.trim()))).size;
+  ge('artTotal').textContent=DB.artigos.length;
+  ge('artAnoN').textContent=artsAno.length;
+  ge('artAutN').textContent=autU;
+  ge('artC').textContent=DB.artigos.length+' artigos';
+  const tb=ge('tbArt');
+  if(!DB.artigos.length){tb.innerHTML='<tr class="tr-e"><td colspan="6">Nenhum artigo cadastrado.</td></tr>';return;}
+  tb.innerHTML=DB.artigos.map(a=>{
+    const id=a['ID']||a.id||'';const url=a['URL']||a.url||'';
+    return `<tr>
+      <td style="font-family:var(--m);font-weight:600;color:var(--navy);">${a['Ano']||a.ano||'—'}</td>
+      <td><div style="font-weight:600;font-size:13px;">${a['Titulo']||a.titulo||'—'}</div>${a['DOI']?`<div style="font-family:var(--m);font-size:10px;color:var(--tx3);">DOI: ${a['DOI']}</div>`:''}</td>
+      <td style="font-size:12px;">${a['Autores']||a.autores||'—'}</td>
+      <td style="font-size:12px;font-style:italic;">${a['Revista']||a.revista||'—'}</td>
+      <td>${url?`<a href="${url}" target="_blank" style="color:var(--teal);font-size:12px;">🔗 Link</a>`:'—'}</td>
+      <td>
+        ${a['Vancouver']?`<button class="btn bo btn-xs" onclick="downloadVan('${id}')">⬇ Vancouver</button> `:''}
+        <button class="btn br btn-xs" onclick="delArtigo('${id}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+
+/* ── GOVERNANÇA / MÁSCARAS ── */
+let curMaskId=null;
+function openMaskModal(){
+  ['mkTitulo','mkIndustria','mkEquip','mkPrazo','mkResp','mkDesc','mkOutros'].forEach(id=>{if(ge(id))ge(id).value='';});
+  if(ge('mkFile')) ge('mkFile').value='';
+  ovlOpen('ovlMask');
+}
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=e=>resolve(String(e.target.result).split(',')[1]||'');r.onerror=reject;r.readAsDataURL(file);});
+}
+async function uploadSingleFile(inputId){
+  const inp=ge(inputId); const f=inp&&inp.files&&inp.files[0];
+  if(!f)return {ok:true,url:'',name:''};
+  const base64=await fileToBase64(f);
+  const up=await api('uploadArquivo',{base64,filename:f.name,mimeType:f.type||'application/octet-stream'});
+  if(!up.ok) return up;
+  return {ok:true,url:up.url,name:f.name};
+}
+async function saveMaskTask(){
+  if(!v('mkTitulo').trim()){toast('Informe o título da solicitação.','warn');return;}
+  const up=await uploadSingleFile('mkFile'); if(!up.ok){toast(up.msg||'Erro no upload.','err');return;}
+  const res=await api('novaMascara',{solicitante:curNome||curUser,titulo:v('mkTitulo'),industria:v('mkIndustria'),modalidade:v('mkModalidade'),equipamento:v('mkEquip'),prioridade:v('mkPri'),prazo:v('mkPrazo'),descricao:v('mkDesc'),guidelineNome:up.name,guidelineURL:up.url,outrosDocsURL:v('mkOutros'),responsavel:v('mkResp')});
+  if(res.ok){toast('✓ Solicitação criada.');ovlClose('ovlMask');await loadAll();renderMasks();}else toast(res.msg||'Erro.','err');
+}
+function renderMasks(){
+  const rows=DB.masks||[]; if(ge('maskC'))ge('maskC').textContent=rows.length+' solicitações';
+  const tb=ge('tbMask'); if(!tb)return;
+  if(!rows.length){tb.innerHTML='<tr class="tr-e"><td colspan="10">Nenhuma solicitação cadastrada.</td></tr>';return;}
+  tb.innerHTML=rows.map((m,i)=>{
+    const st=m['Status']||'Pendente'; const cls=st==='Entregue'?'sd':st==='Em confecção'?'sr':st==='Revisão'?'sw':st==='Cancelado'?'sc2':'ss2';
+    const guideline=m['GuidelineURL']?`<a class="btn bo btn-xs" target="_blank" href="${m['GuidelineURL']}">Abrir</a>`:'—';
+    const mask=m['MascaraURL']?`<a class="btn bk btn-xs" target="_blank" href="${m['MascaraURL']}">Abrir</a>`:'—';
+    const ac=`<button class="btn bp btn-xs" onclick="openMaskUpload('${m['ID']}')">📎 Enviar máscara</button>${m['OutrosDocsURL']?` <a class="btn bo btn-xs" target="_blank" href="${m['OutrosDocsURL']}">Docs</a>`:''}`;
+    return `<tr><td>${m['ID']||''}</td><td><strong>${m['Titulo']||''}</strong><div style="font-size:11px;color:var(--tx3);">${m['Descricao']||''}</div></td><td>${m['Industria']||''}</td><td>${m['Modalidade']||''}</td><td>${m['Prazo']||''}</td><td>${m['Responsavel']||''}</td><td><span class="sts ${cls}">${st}</span></td><td>${guideline}</td><td>${mask}</td><td>${ac}</td></tr>`;
+  }).join('');
+}
+function openMaskUpload(id){
+  curMaskId=id; const m=(DB.masks||[]).find(x=>x['ID']===id)||{};
+  ge('mkUpInfo').innerHTML=`<strong>${m['Titulo']||id}</strong><br>Guideline: ${m['GuidelineURL']?`<a target="_blank" href="${m['GuidelineURL']}">abrir documento</a>`:'não anexado'}`;
+  if(ge('mkReadyFile'))ge('mkReadyFile').value=''; if(ge('mkBioObs'))ge('mkBioObs').value='';
+  ovlOpen('ovlMaskUpload');
+}
+async function uploadMaskReady(){
+  if(!curMaskId)return;
+  const up=await uploadSingleFile('mkReadyFile');
+  if(!up.ok||!up.url){toast(up.msg||'Anexe o arquivo da máscara.','warn');return;}
+  const res=await api('updateMascara',{id:curMaskId,usuario:curNome||curUser,status:'Entregue',mascaraNome:up.name,mascaraURL:up.url,dataEntrega:new Date().toLocaleString('pt-BR'),obsBiomedico:v('mkBioObs')});
+  if(res.ok){toast('✓ Máscara enviada.');ovlClose('ovlMaskUpload');await loadAll();renderMasks();}else toast(res.msg||'Erro.','err');
+}
+
+/* ── ADMIN ── */
+function openUsrModal(id){
+  ge('usrMttl').textContent=id?'✏️ Editar Usuário':'👤 Novo Usuário';
+  ge('usrEditId').value=id||'';
+  if(!id){['uUsr','uSen','uNm','uEm'].forEach(i=>ge(i).value='');}
+  ovlOpen('ovlUsr');
+}
+async function saveUsr(){
+  const usr=ge('uUsr').value.trim(),nm=ge('uNm').value.trim();
+  if(!usr||!nm){toast('Preencha usuário e nome.','warn');return;}
+  const id=ge('usrEditId').value;
+  const sen=ge('uSen').value;
+  if(!id&&sen.length<6){toast('Senha mínima 6 caracteres.','warn');return;}
+  const res=await api(id?'editUsuario':'addUsuario',{usuario:usr,senha:sen||undefined,perfil:v('uPfl'),nome:nm,email:v('uEm'),instituto:v('uInst'),ativo:true});
+  if(!res.ok){toast(res.msg||'Erro.','err');return;}
+  ovlClose('ovlUsr');renderAdmin();toast(`✓ Usuário "${usr}" ${id?'atualizado':'criado'}.`);
+}
+async function renderAdmin(){
+  const res=await api('listUsuarios');
+  const tb=ge('tbUsr');
+  if(!res.ok||!res.data){tb.innerHTML='<tr class="tr-e"><td colspan="7">Erro ao carregar usuários.</td></tr>';return;}
+  tb.innerHTML=res.data.map(u=>`<tr>
+    <td style="font-family:var(--m);">${u.usuario}</td>
+    <td>${u.nome}</td>
+    <td><span class="pill p-n">${u.perfil}</span></td>
+    <td><span class="pill ${(u.instituto||'PISA')==='INRAD'?'p-p':'p-t'}">${u.instituto||'PISA'}</span></td>
+    <td style="font-size:12px;">${u.email||'—'}</td>
+    <td><span class="sts ${u.ativo==='SIM'?'sd':'sc2'}">${u.ativo==='SIM'?'Ativo':'Inativo'}</span></td>
+    <td>
+      <button class="btn bo btn-xs" onclick="openUsrModal('${u.usuario}')">✏️</button>
+      ${u.ativo==='SIM'?`<button class="btn br btn-xs" onclick="desativUsr('${u.usuario}')">Desativar</button>`:''}
+    </td>
+  </tr>`).join('');
+}
+async function desativUsr(usr){
+  if(!confirm(`Desativar "${usr}"?`))return;
+  await api('delUsuario',{usuario:usr});renderAdmin();toast('✓ Usuário desativado.');
+}
+
+/* ── EXPORT CSV ORGANIZADO ── */
+function csvSafe(v){
+  if(v===null||v===undefined)return '';
+  if(v instanceof Date && !isNaN(v))return fmtDateBR(v);
+  let s=String(v);
+  if(s==='null'||s==='undefined')return '';
+  s=s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function fmtDateBR(v){
+  if(!v)return '';
+  if(v instanceof Date && !isNaN(v)){
+    return String(v.getDate()).padStart(2,'0')+'/'+String(v.getMonth()+1).padStart(2,'0')+'/'+v.getFullYear();
+  }
+  const s=String(v).trim();
+  if(!s)return '';
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)){const [y,m,d]=s.slice(0,10).split('-');return `${d}/${m}/${y}`;}
+  return s;
+}
+function fmtTimeBR(v){
+  if(!v)return '';
+  if(v instanceof Date && !isNaN(v))return String(v.getHours()).padStart(2,'0')+':'+String(v.getMinutes()).padStart(2,'0');
+  const s=String(v).trim();
+  const m=s.match(/(\d{1,2}):(\d{2})/);
+  if(m)return String(m[1]).padStart(2,'0')+':'+m[2];
+  return s;
+}
+function pickVal(r,keys){
+  for(const k of keys){
+    if(r && r[k]!==undefined && r[k]!==null && String(r[k]).trim()!=='')return r[k];
+  }
+  return '';
+}
+function buildCSV(rows,columns,filename){
+  if(!rows||!rows.length){toast('Nenhum dado para exportar.','warn');return;}
+  const sep=';';
+  const header=columns.map(c=>csvSafe(c.label));
+  const body=rows.map(r=>columns.map(c=>{
+    let v=typeof c.value==='function'?c.value(r):pickVal(r,c.keys||[c.key]);
+    if(c.type==='date')v=fmtDateBR(v);
+    if(c.type==='time')v=fmtTimeBR(v);
+    if(c.type==='money')v=String(v||'').replace('.',',');
+    return csvSafe(v);
+  }));
+  const csv=[header.join(sep),...body.map(line=>line.join(sep))].join('\r\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+  toast('✓ '+filename+' exportado organizado.');
+}
+
+
+function inradColumns(){
+  return [
+    {label:'Carimbo de data/hora',value:r=>{const d=parseJSONSafe(r.INRADDados||r.inradDados);return d.carimbo||((r.Data||'')+' '+(r.Hora||''));}},
+    {label:'Endereço de e-mail',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).email||r.Email||''},
+    {label:'Identificação do Protocolo de Pesquisa',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).protocolo||r.CodigoProjeto||r.Projeto||''},
+    {label:'NOME COMPLETO',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomeCompleto||r.Sujeito||''},
+    {label:'Nº RGHC',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).rghc||''},
+    {label:'COR/RAÇA',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).corRaca||''},
+    {label:'Estado Civil',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).estadoCivil||''},
+    {label:'Nº CPF',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).cpf||''},
+    {label:'Nº RG e data de Emissão do RG',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).rgEmissao||''},
+    {label:'Data de Nascimento',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nasc||r.Nasc||'',type:'date'},
+    {label:'Nacionalidade',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nacionalidade||''},
+    {label:'Natural de',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).naturalDe||''},
+    {label:'Nome da Mãe',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomeMae||''},
+    {label:'Nome do Pai',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomePai||''},
+    {label:'Nome Cônjuge',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).conjuge||''},
+    {label:'Endereço / número / complemento / Bairro / CEP / Cidade / Estado',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).endereco||''},
+    {label:'Telefones de Contato do Paciente',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).telPaciente||''},
+    {label:'Nome do Médico - Número do CRM',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).medicoCRM||''},
+    {label:'CID nº',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).cid||''},
+    {label:'Nome do Pesquisador/Coordenador',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pesquisadorCoordenador||r.Pesquisador||''},
+    {label:'Telefone de Contato do Pesquisador/Coordenador',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).telPesquisadorCoordenador||''},
+    {label:'Sugestão de datas e períodos para realização do exame',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).sugestaoDatasPeriodos||r.Periodo||r.DataPref||''},
+    {label:'Pedido: Realizar o Upload do pedido assinado, com as informações necessárias.',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pedidoURL||r.ArquivoURL||r.PedidoURL||''},
+    {label:'Pontuação',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pontuacao||''},
+    {label:'Suporte Financeiro',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).suporteFinanceiro||r.Financiamento||''}
+  ];
+}
+
+function expINRADSol(i){
+  const s=(DB.sol||[])[i];
+  if(!s){toast('Solicitação não encontrada.','err');return;}
+  if((s['Instituto']||'').toString().trim().toUpperCase()!=='INRAD'){
+    toast('Esta solicitação não é INRAD.','warn');return;
+  }
+  const id=(s['ID']||'INRAD').toString().replace(/[^A-Za-z0-9_-]/g,'_');
+  buildCSV([s],inradColumns(),`INRAD_${id}.csv`);
+}
+
+function expINRADAll(){
+  const rows=(DB.sol||[]).filter(s=>(s['Instituto']||'').toString().trim().toUpperCase()==='INRAD');
+  if(!rows.length){toast('Nenhuma solicitação INRAD encontrada.','warn');return;}
+  buildCSV(rows,inradColumns(),'INRAD_Solicitacoes.csv');
+}
+
+function expCSV(tipo){
+  const cfgs={
+    sol:{
+      fn:'PISApp_Solicitacoes_Organizado.csv', data:DB.sol||[], cols:[
+        {label:'ID da Solicitação',keys:['ID','SolID']},
+        {label:'Data de Envio',keys:['Data','CriadoEm','Cadastro'],type:'date'},
+        {label:'Pesquisador',keys:['Pesquisador','NomePesquisador']},
+        {label:'E-mail',keys:['Email','E-mail','EmailPesquisador']},
+        {label:'Instituto',keys:['Instituto']},
+        {label:'Projeto',keys:['Projeto','ProjetoNome']},
+        {label:'Sujeito/Paciente',keys:['Sujeito','NomeVol','Paciente','Nome']},
+        {label:'PACS',keys:['PACS','Pacs']},
+        {label:'Modalidade(s)',keys:['Modalidades','Modalidade']},
+        {label:'Amostra/Sujeito',keys:['Amostras','Amostra','TipoAmostra']},
+        {label:'Data Preferencial',keys:['DataPref','DataPreferencial'],type:'date'},
+        {label:'Pedido Médico / Anexo',keys:['ArquivoURL','PedidoURL','AnexoURL','FileURL']},
+        {label:'Status',keys:['Status']},
+        {label:'Carimbo de data/hora',value:r=>{const d=parseJSONSafe(r.INRADDados||r.inradDados);return d.carimbo||((r.Data||'')+' '+(r.Hora||''));}},
+        {label:'Endereço de e-mail',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).email||r.Email||''},
+        {label:'Identificação do Protocolo de Pesquisa',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).protocolo||r.CodigoProjeto||r.Projeto||''},
+        {label:'NOME COMPLETO',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomeCompleto||r.Sujeito||''},
+        {label:'Nº RGHC',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).rghc||''},
+        {label:'COR/RAÇA',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).corRaca||''},
+        {label:'Estado Civil',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).estadoCivil||''},
+        {label:'Nº CPF',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).cpf||''},
+        {label:'Nº RG e data de Emissão do RG',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).rgEmissao||''},
+        {label:'Data de Nascimento',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nasc||r.Nasc||'',type:'date'},
+        {label:'Nacionalidade',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nacionalidade||''},
+        {label:'Natural de',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).naturalDe||''},
+        {label:'Nome da Mãe',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomeMae||''},
+        {label:'Nome do Pai',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).nomePai||''},
+        {label:'Nome Cônjuge',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).conjuge||''},
+        {label:'Endereço / número / complemento / Bairro / CEP / Cidade / Estado',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).endereco||''},
+        {label:'Telefones de Contato do Paciente',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).telPaciente||''},
+        {label:'Nome do Médico - Número do CRM',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).medicoCRM||''},
+        {label:'CID nº',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).cid||''},
+        {label:'Nome do Pesquisador/Coordenador',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pesquisadorCoordenador||r.Pesquisador||''},
+        {label:'Telefone de Contato do Pesquisador/Coordenador',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).telPesquisadorCoordenador||''},
+        {label:'Sugestão de datas e períodos para realização do exame',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).sugestaoDatasPeriodos||r.Periodo||r.DataPref||''},
+        {label:'Pedido: Upload do pedido assinado',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pedidoURL||r.ArquivoURL||''},
+        {label:'Pontuação',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).pontuacao||''},
+        {label:'Suporte Financeiro',value:r=>parseJSONSafe(r.INRADDados||r.inradDados).suporteFinanceiro||r.Financiamento||''}
+      ]
+    },
+    suj:{
+      fn:'PISApp_Sujeitos_Organizado.csv', data:DB.suj||[], cols:[
+        {label:'ID do Sujeito',keys:['ID']},
+        {label:'Nome',keys:['Nome','Sujeito','Paciente']},
+        {label:'Tipo',keys:['Tipo']},
+        {label:'Projeto',keys:['Projeto']},
+        {label:'Instituto',keys:['Instituto']},
+        {label:'PACS',keys:['PACS','Pacs']},
+        {label:'Nascimento',keys:['Nasc','Nascimento','DataNascimento'],type:'date'},
+        {label:'Sexo',keys:['Sexo']},
+        {label:'Peso',keys:['Peso']},
+        {label:'Altura',keys:['Altura']},
+        {label:'Espécie',keys:['Especie','Espécie']},
+        {label:'Observações',keys:['Obs','Observacoes','Observações']},
+        {label:'Cadastro',keys:['Cadastro','CriadoEm'],type:'date'},
+        {label:'Origem',keys:['Origem']}
+      ]
+    },
+    ex:{
+      fn:'PISApp_Exames_Organizado.csv', data:DB.ex||[], cols:[
+        {label:'Código do Exame',keys:['Cod','Código','Codigo']},
+        {label:'Data Agendada',keys:['Data','DataAgendada'],type:'date'},
+        {label:'Hora Inicial',keys:['HoraIni','HoraInicio','Hora'],type:'time'},
+        {label:'Hora Final',keys:['HoraFim'],type:'time'},
+        {label:'Sujeito/Paciente',keys:['Sujeito','NomeVol','Paciente','Nome']},
+        {label:'PACS',keys:['PACS','Pacs']},
+        {label:'Modalidade',keys:['Modalidade']},
+        {label:'Equipamento',keys:['Equipamento']},
+        {label:'Instituto',keys:['Instituto']},
+        {label:'Pesquisador',keys:['Pesquisador']},
+        {label:'Projeto',keys:['Projeto']},
+        {label:'Origem',keys:['Origem']},
+        {label:'Status',keys:['Status']},
+        {label:'Motivo do Cancelamento',keys:['MotivoCancelamento','Motivo']},
+        {label:'Questionário Segurança Assinado?',keys:['QSegAssinado']},
+        {label:'Q.Seg Assinado Por',keys:['QSegAssinPor']},
+        {label:'Q.Pós Realizado?',keys:['QPosOK']},
+        {label:'Pedido Médico / Anexo',keys:['ArquivoURL','PedidoURL','AnexoURL','FileURL']}
+      ]
+    },
+    proj:{
+      fn:'PISApp_Projetos_Organizado.csv', data:DB.proj||[], cols:[
+        {label:'ID do Projeto',keys:['ID']},
+        {label:'Nome do Projeto',keys:['Nome','Projeto']},
+        {label:'Código',keys:['Codigo','Código']},
+        {label:'PI / Responsável',keys:['PI','Responsavel','Responsável']},
+        {label:'Instituto',keys:['Instituto']},
+        {label:'Financiamento',keys:['Financiamento']},
+        {label:'Grant',keys:['Grant']},
+        {label:'Orçamento Total',keys:['OrcamentoTotal','OrçamentoTotal'],type:'money'},
+        {label:'Modalidades',keys:['Modalidades']},
+        {label:'Início',keys:['Inicio','Início'],type:'date'},
+        {label:'Fim',keys:['Fim'],type:'date'},
+        {label:'Status',keys:['Status']},
+              ]
+    },
+    fin:{
+      fn:'PISApp_Financeiro_Organizado.csv', data:DB.fin||[], cols:[
+        {label:'Projeto',keys:['Projeto']},
+        {label:'Financiamento',keys:['Financiamento']},
+        {label:'Grant',keys:['Grant']},
+        {label:'PI / Responsável',keys:['PI','Responsavel','Responsável']},
+        {label:'Orçamento Total',keys:['OrcamentoTotal','OrçamentoTotal'],type:'money'},
+        {label:'Custo Realizado',keys:['CustoRealizado','Realizado'],type:'money'},
+        {label:'Saldo',keys:['Saldo'],type:'money'},
+        {label:'% Uso',keys:['PercentualUso','%Uso','Uso']}
+      ]
+    },
+    equip:{
+      fn:'PISApp_Equipamentos_Organizado.csv', data:DB.equip||[], cols:[
+        {label:'ID do Equipamento',keys:['ID']},
+        {label:'Nome',keys:['Nome']},
+        {label:'Modalidade',keys:['Modalidade']},
+        {label:'Instituto',keys:['Instituto']},
+        {label:'Local',keys:['Local']},
+        {label:'Status',keys:['Status']},
+        {label:'Observações',keys:['Obs','Observacoes','Observações']},
+        {label:'Última Manutenção',keys:['UltimaManutencao','ÚltimaManutenção'],type:'date'},
+        {label:'Próxima Manutenção',keys:['ProxManutencao','PróxManutenção'],type:'date'},
+        {label:'Responsável',keys:['Responsavel','Responsável']}
+      ]
+    }
+  };
+  const cfg=cfgs[tipo];if(!cfg)return;
+  buildCSV(cfg.data,cfg.cols,cfg.fn);
+}
+
+async function expQCSV(tipo){
+  const res=await api('exportQCSV',{tipo});
+  if(!res.ok||!res.data||!res.data.length){toast('Nenhum dado de questionário.','warn');return;}
+  const isPos=tipo==='pos';
+  const rows=res.data.map(r=>{
+    const flat={...r};
+    try{
+      const rps=typeof r['Respostas']==='string'?JSON.parse(r['Respostas']||'{}'):(r['Respostas']||{});
+      Object.entries(rps).forEach(([k,val])=>{flat[k]=typeof val==='object'?JSON.stringify(val):val;});
+    }catch(e){}
+    delete flat['Respostas'];
+    return flat;
+  });
+  const base=isPos?[
+    {label:'ID',keys:['ID']},{label:'Código do Exame',keys:['ExameCod','Cod']},{label:'Sujeito/Paciente',keys:['Sujeito','NomeVol','Paciente']},
+    {label:'PACS',keys:['PACS','Pacs']},{label:'Modalidade',keys:['Modalidade']},{label:'Data',keys:['Data','CriadoEm'],type:'date'},
+    {label:'Biomédico',keys:['Biomedico','AssinadoPor','NomeBio']},{label:'CRBM',keys:['CRBM']},{label:'Observações',keys:['Obs','Observacoes','Observações']}
+  ]:[
+    {label:'ID',keys:['ID']},{label:'SolID',keys:['SolID']},{label:'Código do Exame',keys:['ExameCod','Cod']},{label:'Sujeito/Paciente',keys:['Sujeito','NomeVol','Paciente']},
+    {label:'PACS',keys:['PACS','Pacs']},{label:'Modalidade',keys:['Modalidade']},{label:'Pesquisador',keys:['Pesquisador']},{label:'Data',keys:['Data','CriadoEm'],type:'date'},
+    {label:'Q.Seg Assinado?',keys:['Assinado','QSegAssinado']},{label:'Assinado Por',keys:['AssinadoPor','QSegAssinPor']},{label:'CRBM',keys:['CRBM']}
+  ];
+  const used=new Set();base.forEach(c=>(c.keys||[]).forEach(k=>used.add(k)));
+  const extras=[];
+  rows.forEach(r=>Object.keys(r).forEach(k=>{if(!used.has(k)&&!extras.includes(k))extras.push(k);}));
+  const extraCols=extras.sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).map(k=>({label:k,keys:[k]}));
+  buildCSV(rows,[...base,...extraCols],isPos?'PISApp_QPosExame_Organizado.csv':'PISApp_QSeguranca_Organizado.csv');
+}
+
+/* ── BUSCA E FILTRO ── */
+function filterTb(tbId,term){
+  const t=term.toLowerCase();
+  document.querySelectorAll('#'+tbId+' tr').forEach(tr=>{
+    if(tr.classList.contains('tr-e'))return;
+    tr.style.display=tr.textContent.toLowerCase().includes(t)?'':'none';
+  });
+}
+
+function filterCol(tbId,colIdx,val){
+  document.querySelectorAll('#'+tbId+' tr').forEach(tr=>{
+    if(tr.classList.contains('tr-e'))return;
+    const td=tr.querySelectorAll('td')[colIdx];
+    if(!val){tr.style.display='';return;}
+    tr.style.display=(td&&td.textContent.includes(val))?'':'none';
+  });
+}
+
+/* ── CHIP HELPERS ── */
+function schip(gid,el){qsa('#'+gid+' .chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+function mchip(gid,el){el.classList.toggle('selm');}
+function selChip(gid){const e=qs('#'+gid+' .sel');return e?e.textContent.trim():null;}
+function mulChip(gid){return Array.from(qsa('#'+gid+' .selm')).map(e=>e.textContent.trim());}
+
+/* ── MODAL HELPERS ── */
+function ovlOpen(id){ge(id).classList.add('on');}
+function ovlClose(id){ge(id).classList.remove('on');}
+document.addEventListener('DOMContentLoaded',()=>{
+  qsa('.ovl').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)ovlClose(o.id);}));
+});
+
+
+/* ── PORTAL URL ── */
+function abrirPortal() {
+  // SCRIPT_URL é injetada pelo Apps Script template
+  window.open(PORTAL_URL, '_blank');
+}
+
+/* ── TOAST ── */
+let tTmr;
+function toast(msg,type){
+  const el=ge('toast');
+  ge('tIc').textContent=type==='warn'?'⚠️':type==='err'?'✗':'✓';
+  ge('tMsg').textContent=msg;
+  el.style.borderLeftColor=type==='warn'?'var(--ye)':type==='err'?'var(--re)':'var(--teal)';
+  el.classList.add('on');clearTimeout(tTmr);
+  tTmr=setTimeout(()=>el.classList.remove('on'),4500);
+}
+</script>
+</body>
+</html>
